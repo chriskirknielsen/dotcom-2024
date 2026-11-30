@@ -1,5 +1,10 @@
 const stravaActivities = [
 	{
+		date: '2026-11-29T08:02:00Z',
+		distance: 7530,
+		duration: 3063,
+	},
+	{
 		date: '2026-11-11T08:12:00Z',
 		distance: 7410,
 		duration: 3099,
