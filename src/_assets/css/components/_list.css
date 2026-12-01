@@ -158,7 +158,7 @@ li:has(> .list-item-icon) {
 
 	& > dl {
 		@container (inline-size < 20em) {
-			grid-template-columns: 1fr;
+			grid-template-columns: minmax(0, 1fr);
 			gap: 0 var(--size-m);
 
 			& > :is(dt:where(:not(:first-of-type)), .dl-item-wrap) {

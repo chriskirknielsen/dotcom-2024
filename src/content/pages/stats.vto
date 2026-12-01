@@ -81,74 +81,76 @@
 			(typeof alt === 'function' ? alt({ minDate: firstItemDate, maxDate: lastItemDate, minMonthYear: getMonthAndYear(firstItemDate), maxMonthYear: getMonthAndYear(lastItemDate), maxMetric }) : alt)
 			|| `A line graph showing the numbers of values for every month since {{ getMonthAndYear(firstItemDate) }} up till now, with a maximum of {{ maxMetric |> toRound }}.`
 	}}
-	<div class="linechart-wrapper">
-		<svg
-			xmlns="http://www.w3.org/2000/svg"
-			width="{{ svgSize.w }}"
-			height="{{ svgSize.h }}"
-			viewBox="0 0 {{ svgSize.w }} {{ svgSize.h }}"
-			class="linechart"
-			role="img"
-			aria-label="{{ svgAlt }}"
-		>
-			{{ set points = dataPointCoordinates.map(([cx, cy, v, txt], i, p) => {
-				if (i === 0) {
-					return `M ${cx} ${cy}`; // Starting point
-				}
-				const [px, py] = p[i - 1]; // Previous point X and Y coordinates
-				const dx = Math.round(cx - px);
-				const dy = Math.round(cy - py);
-				const qx1 = Math.round(px + dx/2);
-				const qx2 = Math.round(cx - dx/2);
-				return `C ${qx1} ${py}, ${qx2} ${cy}, ${cx} ${cy}`
-			}).join(' ')}}
-			<defs>
-				<linearGradient id="sparklineGradient" x1="0" x2="0" y1="{{ svgChartPadding }}" y2="{{ svgSize.h - svgChartPadding }}" gradientUnits="userSpaceOnUse">
-					<stop offset="0%" stop-color="var(--color-heading)" stop-opacity="0" />
-					<stop offset="100%" stop-color="var(--color-heading)" stop-opacity="0.25" />
-				</linearGradient>
-			</defs>
-			{{ set xAxisLabelPosY = svgSize.h - (svgChartPadding - svgSize.font) / 2 }}
-			{{# value lines + labels #}}
-			{{ for y of (yStepCount + 1) }}
-				<text font-size="{{ svgSize.font * 0.75 }}" x="{{ svgChartPadding - svgSize.stroke * 2 }}" y="{{ (y - 1) * graphStepSizeY + svgSize.font * 0.25 }}" text-anchor="end" fill="currentColor">{{ graphStepValueX * (yStepCount - y + 1) * metricScale |> toRound }}</text>
-				{{ if y <= yStepCount }}
-					<line x1="{{ svgChartPadding }}" x2="{{ svgSize.w }}" y1="{{ (y - 1) * graphStepSizeY }}" y2="{{ (y - 1) * graphStepSizeY }}" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="{{ svgSize.stroke / 2 }}"/>
-				{{ /if }}
-			{{ /for }}
+	<side-scroller class="linechart-wrapper">
+		<div class="linechart-inner">
+			<svg
+				xmlns="http://www.w3.org/2000/svg"
+				width="{{ svgSize.w }}"
+				height="{{ svgSize.h }}"
+				viewBox="0 0 {{ svgSize.w }} {{ svgSize.h }}"
+				class="linechart"
+				role="img"
+				aria-label="{{ svgAlt }}"
+			>
+				{{ set points = dataPointCoordinates.map(([cx, cy, v, txt], i, p) => {
+					if (i === 0) {
+						return `M ${cx} ${cy}`; // Starting point
+					}
+					const [px, py] = p[i - 1]; // Previous point X and Y coordinates
+					const dx = Math.round(cx - px);
+					const dy = Math.round(cy - py);
+					const qx1 = Math.round(px + dx/2);
+					const qx2 = Math.round(cx - dx/2);
+					return `C ${qx1} ${py}, ${qx2} ${cy}, ${cx} ${cy}`
+				}).join(' ')}}
+				<defs>
+					<linearGradient id="sparklineGradient" x1="0" x2="0" y1="{{ svgChartPadding }}" y2="{{ svgSize.h - svgChartPadding }}" gradientUnits="userSpaceOnUse">
+						<stop offset="0%" stop-color="var(--color-heading)" stop-opacity="0" />
+						<stop offset="100%" stop-color="var(--color-heading)" stop-opacity="0.25" />
+					</linearGradient>
+				</defs>
+				{{ set xAxisLabelPosY = svgSize.h - (svgChartPadding - svgSize.font) / 2 }}
+				{{# value lines + labels #}}
+				{{ for y of (yStepCount + 1) }}
+					<text font-size="{{ svgSize.font * 0.75 }}" x="{{ svgChartPadding - svgSize.stroke * 2 }}" y="{{ (y - 1) * graphStepSizeY + svgSize.font * 0.25 }}" text-anchor="end" fill="currentColor">{{ graphStepValueX * (yStepCount - y + 1) * metricScale |> toRound }}</text>
+					{{ if y <= yStepCount }}
+						<line x1="{{ svgChartPadding }}" x2="{{ svgSize.w }}" y1="{{ (y - 1) * graphStepSizeY }}" y2="{{ (y - 1) * graphStepSizeY }}" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="{{ svgSize.stroke / 2 }}"/>
+					{{ /if }}
+				{{ /for }}
 
-			{{# The data lines #}}
-			<path fill="url(#sparklineGradient)" d="{{ points }} L {{ svgSize.w }} {{ svgSize.h - svgChartPadding }} L {{ svgChartPadding }} {{ svgSize.h - svgChartPadding }} Z"/>
-			<path fill="none" stroke="var(--color-heading)" stroke-width="{{ svgSize.stroke }}" d="{{ points }}"/>
+				{{# The data lines #}}
+				<path fill="url(#sparklineGradient)" d="{{ points }} L {{ svgSize.w }} {{ svgSize.h - svgChartPadding }} L {{ svgChartPadding }} {{ svgSize.h - svgChartPadding }} Z"/>
+				<path fill="none" stroke="var(--color-heading)" stroke-width="{{ svgSize.stroke }}" d="{{ points }}"/>
 
-			{{# X-axis line #}}
-			<line x1="{{ svgChartPadding }}" x2="{{ svgSize.w }}" y1="{{ graphXAxisPosY }}" y2="{{ graphXAxisPosY }}" fill="none" stroke="currentColor" stroke-width="{{ svgSize.stroke }}"/>
-			
-			{{# Y-axis line #}}
-			<line x1="{{ graphYAxisPosX }}" x2="{{ graphYAxisPosX }}" y1="0" y2="{{ svgSize.h - svgChartPadding }}" fill="none" stroke="currentColor" stroke-width="{{ svgSize.stroke }}"/>
-			
-			{{ for i, p of dataPointCoordinates }}
-				{{> let [cx, cy, v, txt] = p; }}
-				{{ if v > 0 }}
-					{{# Add a marker for non-empty values #}}
-					<g>
-						<title>{{ txt }}</title>
-						<circle cx="{{ cx }}" cy="{{ cy }}" r="{{ svgSize.stroke }}" fill="currentColor"/>
-						<text font-size="{{ svgSize.font * 0.75 }}" x="{{ cx }}" y="{{ cy - svgSize.font * 0.75 }}" text-anchor="middle" fill="currentColor" stroke="var(--color-canvas)" stroke-width="3" paint-order="stroke">{{ v * metricScale |> toRound }}</text>
-					</g>
-				{{ /if }}
-				{{ if (txt.endsWith('-01')) && i > 0 }}
-					{{# Add a marker for the first month of the year #}}
-					{{ if showYearBar }}<line x1="{{ cx }}" x2="{{ cx }}" y1="0" y2="{{ svgSize.h - svgChartPadding }}" stroke="currentColor" stroke-width="{{ svgSize.stroke/2 }}" stroke-opacity="0.5" />{{ /if }}
-					<rect x="{{ cx - svgSize.stroke }}" y="{{ svgSize.h - svgChartPadding - svgSize.stroke }}" width="{{ svgSize.stroke*2 }}" height="{{ svgSize.stroke*2 }}" fill="none" stroke="currentColor" />
-					<text font-size="{{ svgSize.font * 0.75 }}" y="{{ svgSize.h - svgChartPadding + svgSize.stroke * 2 + svgSize.font * 0.75 }}" x="{{ cx }}" text-anchor="middle" fill="currentColor" fill-opacity="0.75">{{ txt.split('-').at(0) }}</text>
-				{{ /if }}
-			{{ /for }}
+				{{# X-axis line #}}
+				<line x1="{{ svgChartPadding }}" x2="{{ svgSize.w }}" y1="{{ graphXAxisPosY }}" y2="{{ graphXAxisPosY }}" fill="none" stroke="currentColor" stroke-width="{{ svgSize.stroke }}"/>
+				
+				{{# Y-axis line #}}
+				<line x1="{{ graphYAxisPosX }}" x2="{{ graphYAxisPosX }}" y1="0" y2="{{ svgSize.h - svgChartPadding }}" fill="none" stroke="currentColor" stroke-width="{{ svgSize.stroke }}"/>
+				
+				{{ for i, p of dataPointCoordinates }}
+					{{> let [cx, cy, v, txt] = p; }}
+					{{ if v > 0 }}
+						{{# Add a marker for non-empty values #}}
+						<g>
+							<title>{{ txt }}</title>
+							<circle cx="{{ cx }}" cy="{{ cy }}" r="{{ svgSize.stroke }}" fill="currentColor"/>
+							<text font-size="{{ svgSize.font * 0.75 }}" x="{{ cx }}" y="{{ cy - svgSize.font * 0.75 }}" text-anchor="middle" fill="currentColor" stroke="var(--color-canvas)" stroke-width="3" paint-order="stroke">{{ v * metricScale |> toRound }}</text>
+						</g>
+					{{ /if }}
+					{{ if (txt.endsWith('-01')) && i > 0 }}
+						{{# Add a marker for the first month of the year #}}
+						{{ if showYearBar }}<line x1="{{ cx }}" x2="{{ cx }}" y1="0" y2="{{ svgSize.h - svgChartPadding }}" stroke="currentColor" stroke-width="{{ svgSize.stroke/2 }}" stroke-opacity="0.5" />{{ /if }}
+						<rect x="{{ cx - svgSize.stroke }}" y="{{ svgSize.h - svgChartPadding - svgSize.stroke }}" width="{{ svgSize.stroke*2 }}" height="{{ svgSize.stroke*2 }}" fill="none" stroke="currentColor" />
+						<text font-size="{{ svgSize.font * 0.75 }}" y="{{ svgSize.h - svgChartPadding + svgSize.stroke * 2 + svgSize.font * 0.75 }}" x="{{ cx }}" text-anchor="middle" fill="currentColor" fill-opacity="0.75">{{ txt.split('-').at(0) }}</text>
+					{{ /if }}
+				{{ /for }}
 
-			<text font-size="{{ svgSize.font }}" y="{{ xAxisLabelPosY }}" x="{{ svgChartPadding }}" fill="currentColor">{{ getMonthAndYear(firstItemDate) }}</text>
-			<text font-size="{{ svgSize.font }}" y="{{ xAxisLabelPosY }}" x="{{ svgSize.w }}" text-anchor="end" fill="currentColor">{{ getMonthAndYear(lastItemDate) }}</text>
-		</svg>
-	</div>
+				<text font-size="{{ svgSize.font }}" y="{{ xAxisLabelPosY }}" x="{{ svgChartPadding }}" fill="currentColor">{{ getMonthAndYear(firstItemDate) }}</text>
+				<text font-size="{{ svgSize.font }}" y="{{ xAxisLabelPosY }}" x="{{ svgSize.w }}" text-anchor="end" fill="currentColor">{{ getMonthAndYear(lastItemDate) }}</text>
+			</svg>
+		</div>
+	</side-scroller>
 {{ /function }}
 
 <h2>The Big Picture</h2>
@@ -415,42 +417,33 @@
 {{ image imageUrl, "My stats card for Ratchet & Clank: A Crack In Time, showing some single player data like time played, enemies defeated, trophies, skill points, and golden bolts.", "", { ratio: "500/125", bypassLink: true, maxWidth: 500, widths: [500] } }}
 
 <style>
+	.linechart-wrapper {
+		--sidescroller-inset-inline: {{ svgChartPadding }}px;
+		--m: calc(var(--sidescroller-inset-inline) * (1 - round(down, var(--_sidescroller-ratio, 1), 1)));
+		/* The inset for the scrollbar means the mask won't partially hide it — also if the scroll ratio is 1 exactly, the mask will be 0px wide */
+
+		mask: linear-gradient(90deg, #0000, tan var(--m) calc(100% - var(--m)), #0000) no-repeat 0 0 / 100% 100%; /* Fade the overflowing content */
+	}
+
+	.linechart-inner {
+		display: flex;
+	}
+
 	.linechart {
-		inline-size: 100%;
 		block-size: auto;
+		min-inline-size: min(42rem, 100%);
 		padding: 0.25em 0.5em;
 		overflow: visible;
 
 		font-family: sans-serif;
 	}
 
-	@media (max-width: {{ svgSize.w / 1.25 }}px) {
-		.linechart-wrapper {
-			--m: 20px;
-
-			display: flex;
-			inline-size: 0; /* Don't participate in the grid cell sizing */
-			min-inline-size: 100%; /* Occupy all the space */
-			overflow-x: auto; /* Safari 18 doesn't support logical variant :( */
-
-			mask:
-				linear-gradient(90deg, #0000, tan var(--m) calc(100% - var(--m)), #0000) no-repeat 0 0 / 100% 100%, /* Fade the overflowing content */
-				conic-gradient(red 0 0) no-repeat 0 100% / 100% var(--scrollbar-size, 15px); /* Don't fade the scrollbar */
-		}
-		.linechart-wrapper::before,
-		.linechart-wrapper::after {
-			content: '';
-			
-			flex: 0 0 auto;
-			display: block;
-			inline-size: var(--m); /* Ensure the content isn't faded by the mask at the edges */
-		}
-
-		.linechart {
-			flex: 0 0 auto;
-			padding-inline: 0;
-			inline-size: {{ svgSize.w / 1.25 }}px; 
-			max-inline-size: unset;
-		}
+	.linechart-inner::before,
+	.linechart-inner::after {
+		content: '';
+		
+		display: block;
+		inline-size: var(--m); /* Ensure the content isn't faded by the mask at the edges */
 	}
 </style>
+{{ js 'foot-sidescroller' }}{{ include 'assets/js/components/side-scroller.js' }}{{ /js }}
