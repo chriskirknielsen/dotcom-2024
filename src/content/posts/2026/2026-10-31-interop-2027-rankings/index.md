@@ -76,6 +76,7 @@ We all have different lists, can you believe it?
 - [Tyler McGinnis: The CSS ballot for Interop 2027](https://bytes.dev/archives/535)
 - [Chris Coyier:  My Interop 2027 Picks](https://blog.master.dev/my-interop-2027-picks/)
 - [Adrian Roselli: My Interop 2027 Picks](https://adrianroselli.com/2026/11/my-interop-2027-picks.html)
+- [Nathan Knowler: 2027 Interop picks](https://knowler.dev/blog/2027-interop-picks)
 
 <style>
     article ol:not([class]) > li:nth-child(1)::marker { content: '🥇\2009' / '1'; }
