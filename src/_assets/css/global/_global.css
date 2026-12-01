@@ -7,8 +7,12 @@
 html {
 	container-type: inline-size;
 
-	scrollbar-gutter: stable;
 	color-scheme: var(--_color-scheme);
+	scrollbar-color: var(--color-text) var(--color-canvas);
+	/* If supported, the scrollbar thumb will be the same hue as the background but with the lightness of the text colour (source: https://codepen.io/editor/miriamsuzanne/pen/019cbad1-8aed-76cf-8496-2f90f56dd475) */
+	scrollbar-color: color-mix(in oklch, var(--color-canvas), oklch(from var(--color-text) clamp(0.2, l, 0.8) none none) 100%) var(--color-canvas);
+	scrollbar-gutter: stable;
+
 	color: var(--color-text);
 	background-color: var(--color-canvas);
 
