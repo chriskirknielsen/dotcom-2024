@@ -28,6 +28,11 @@
 	text-underline-offset: var(--LINK-underline-offset);
 }
 
+/* Visited links which aren't hovered/focused, are within <main>, and aren't a button-like/TOC anchor/heading anchor link */
+:is(:visited, .link-label-anchor:visited .link-label-text):where(main *):where(:not(:hover, :focus-visible)):not(.button, .toc a, .heading-anchor) {
+	text-decoration-color: var(--LINK-color);
+}
+
 /* A link whose contents shouldn't all get underlined, only the specified label */
 .link-label-anchor {
 	color: inherit;
