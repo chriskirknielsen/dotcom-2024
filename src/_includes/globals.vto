@@ -2,3 +2,19 @@
 	{{ set platformSlug = platformName |> slugify }}
 	{{ `gaming-${platformSlug}` |> slugToSvg({ title: platformName, class: 'icon-badge inline-icon inline-icon--center', width: baseSize * (['ps1','pc'].includes(platformSlug) ? 1 : 2), height: baseSize }) }}
 {{ /export }}
+
+{{ export async function floatsters(slug, w, h, detailPrefix = '') }}
+	{{ component 'floatster', {
+		slug: slug,
+		items: itemsBySection[slug].map((item) => {
+			if (slug !== 'games') { return item; }
+			return { ...item, detail: `${getPlatformIcon(item.platform)} ${item.detail}`, }
+		}),
+		praiseLabel: 'Highly Recommended',
+		praiseIcon: '👍',
+		w,
+		h,
+		detailPrefix: detailPrefix || '',
+		laziness: 'all',
+	} }}
+{{ /export }}
