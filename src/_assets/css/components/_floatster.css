@@ -79,6 +79,9 @@
 }
 
 .floatster-praise {
+	isolation: isolate;
+	user-select: none;
+
 	position: absolute;
 	inset-block-end: var(--size-xs);
 	inset-inline-end: var(--size-xs);
@@ -98,14 +101,26 @@
 		0 0 3px #0004,
 		0 0 5px #0001;
 	border: 0;
-	background: linear-gradient(170deg, #fff6d7, #fce29e, #d7b84a) no-repeat center / 99%; /* Sub-pixel fix */
 
-	mask:
-		linear-gradient(135deg, tan 49.9%, transparent 50%) no-repeat 100% 100% / 50% 50%,
-		linear-gradient(225deg, tan 49.9%, transparent 50%) no-repeat 0% 100% / 50% 50%,
-		linear-gradient(315deg, tan 49.9%, transparent 50%) no-repeat 0% 0% / 50% 50%,
-		linear-gradient(45deg, tan 49.9%, transparent 50%) no-repeat 100% 0% / 50% 50%,
-		conic-gradient(tan 0 0) no-repeat center / 66.7% 66.7%;
+	filter: drop-shadow(1px 1px 0 #0008);
+	transform: translate3d(0, 0, 0); /* GPU-accelerated so it doesn't get a janky render between hovered and unhovered media */
+
+	&::before {
+		content: '';
+
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+
+		background: linear-gradient(170deg, #fff6d7, #fce29e, #d7b84a) no-repeat center / 99%; /* Sub-pixel fix */
+
+		mask:
+			linear-gradient(135deg, tan 49.9%, transparent 50%) no-repeat 100% 100% / 50% 50%,
+			linear-gradient(225deg, tan 49.9%, transparent 50%) no-repeat 0% 100% / 50% 50%,
+			linear-gradient(315deg, tan 49.9%, transparent 50%) no-repeat 0% 0% / 50% 50%,
+			linear-gradient(45deg, tan 49.9%, transparent 50%) no-repeat 100% 0% / 50% 50%,
+			conic-gradient(tan 0 0) no-repeat center / 66.7% 66.7%;
+	}
 }
 
 @container (inline-size > 680px) {
