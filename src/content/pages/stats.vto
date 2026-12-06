@@ -15,8 +15,8 @@
 }
 ---
 {{>
-	const svgSize = { w: 960, h: 240, stroke: 2, font: 14  };
-	const svgChartPadding = svgSize.font * 2;
+	const svgSizeTpl = { w: 960, h: 240, stroke: 2, font: 14  };
+	const svgChartPadding = svgSizeTpl.font * 2;
 	const yStepCount = 4;
 	const getMonthAndYear = (d) => d.split('-').slice(0, 2).join('-');
 }}
@@ -46,6 +46,7 @@
 			prev[yearAndMonth] += countProp ? curr[countProp] : 1; // If a property is provided, use that as a metric, else just increment the count by 1
 			return prev;
 		}, {});
+		const svgSize = Object.assign({}, svgSizeTpl, { w: Math.max(svgSizeTpl.w, Object.keys(monthlyData).length * svgSizeTpl.font * 2 )});
 		const lastMonthAndYearDate = getNthMonthDateFromBase(dataMonthDelta);
 		const lastMonthAndYearByDelta = getMonthAndYear(lastMonthAndYearDate);
 		const isLastDateEmpty = monthlyData.hasOwnProperty(lastMonthAndYearByDelta) === false || monthlyData[lastMonthAndYearByDelta] === 0;
