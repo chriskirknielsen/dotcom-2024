@@ -92,7 +92,7 @@
 					let color;
 					if (game.title.includes('CONTROL')) { color = '#f99'; }
 					else if (game.title.includes('Grand Theft Auto') && game.title.toUpperCase().includes('VI')) { color = '#ff99f9'; } // GTA 6 and Vice City
-					else if (game.title.includes('Deus Ex')) { color = '#ffe38d'; }
+					else if (game.title.includes('Deus Ex') || game.title.startsWith('Ghost of')) { color = '#ffe38d'; }
 					if (color) {
 						game._accentColor = color;
 					}
