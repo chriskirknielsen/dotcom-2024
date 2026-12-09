@@ -451,41 +451,13 @@ itemsBySection: {
 ---
 
 {{ import { getPlatformIcon, floatsters } from "../../../../_includes/globals.vto" }}
-{{ import { getYearnotesCSS, getYearnotesJS } from "../../../../_includes/yearnotes.vto" }}
+{{ import { getYearnotesCustomisation, getYearnotesCSS, getYearnotesJS } from "../../../../_includes/yearnotes.vto" }}
 
 <p>Another year has gone by. I guess Smash Mouth was right: the years start comin’ and they don’t stop comin’. We can make quick eye contact and nod in understanding instead of discussing how messy the world’s goings-on have been, or how life has been tiring, so I’ll skip over all that stuff and keep it light-hearted.</p>
 
 <p>For the most part, this is a media diet rather than a weeknote-formatted retrospective, as it’s more interesting to read given the wide timeframe — I am also skipping re-watches/re-plays: this is long enough as it is. A couple of things: you can click very discrete parts of some of the section illustrations (lil’ easter eggs for ya…), and a 👍 emoji indicates a highly recommended piece of media. Alright, here we go.</p>
 
-<div class="legendary | hide-when-nojs">
-	<div class="legendary-label | h3">Content customisation</div>
-	<div class="legendary-content | flow | fontSize-smaller" data-flow-space="s">
-		<p>
-			I tried to keep it short, but the media diet part (which is most of this post with… {{ Object.values(itemsBySection).flat().length }} items!) is still a hefty read. You can toggle the commentary off with the button below.
-		</p>
-
-		{{ component 'cta', {
-			iconStack: {
-				idle: 'visible',
-				pressed: 'hidden',
-			},
-			iconClass: 'button-icon',
-			iconBefore: true,
-			label: {
-				aria: 'Toggle media diet commentary',
-				text: `View media diet commentary:
-				<span class="cellstack cellstack--inline | fontFamily-monospace">
-					<span class="button-content--idle">ON</span>
-					<span class="button-content--pressed">OFF</span>
-				</span>`
-			},
-			safeLabel: true,
-			ctaType: 'button',
-			ctaClass: 'linecap-auto',
-			ctaAttr: 'data-persist-pressed-style data-toggle-pressed aria-pressed="false" id="nodesc"',
-		} }}
-	</div>
-</div>
+{{ await getYearnotesCustomisation(`I tried to keep it short, but the media diet part (which is most of this post with… ${Object.values(itemsBySection).flat().length} entries!) is still a hefty read.`) }}
 
 <section class="fullsection" aria-labelledby="fullsection-books" style="--FS-bg: #757a33; --FS-fill: #ffffeb;" id="books">
 	<div class="fullsection-head">
@@ -536,7 +508,7 @@ itemsBySection: {
 		<p>
 			I started off so, so well. Three months, three books! Then I lost steam and didn’t read a book from April through October… (unless you count half of a friend’s book draft) Given I read nearly twice as many last year, this is bad even by my standards (admittedly, though, I am a slow reader — if you read fast, you have my admiration). Hoping to read more in 2026, so if you have recommendations, please send them my way!
 		</p>
-		{{ await floatsters('books', 530, 800) }}
+		{{ await floatsters(itemsBySection.books, 'books', 530, 800) }}
 	</div>
 </section>
 
@@ -617,7 +589,7 @@ itemsBySection: {
 		<p>
 			I watched a decent amount of TV shows, and I like to think it was varied. I did not get to <strong>White Lotus</strong> or <strong>Fallout</strong> — I guess I really want to watch Walton Goggins, eh? I haven’t seen the final <strong>Stranger Things</strong> season yet, but plan to in 2026, along with a rewatch of <strong>Parks and Recreation</strong>… it just needs to happen.
 		</p>
-		{{ await floatsters('shows', 530, 800) }}
+		{{ await floatsters(itemsBySection.shows, 'shows', 530, 800) }}
 	</div>
 </section>
 
@@ -721,7 +693,7 @@ itemsBySection: {
 		<p>
 			It’s weird how I’m fine binging 3 TV show episodes in a row for nearly 2 hours, but sitting down to watch one movie in the same amount of time is nearly impossible. Go figure! I would have more to say about most of these movies but I’ll keep it spoiler-free.
 		</p>
-		{{ await floatsters('movies', 530, 800) }}
+		{{ await floatsters(itemsBySection.movies, 'movies', 530, 800) }}
 	</div>
 </section>
 
@@ -822,7 +794,7 @@ itemsBySection: {
 			<li><strong>Venjent</strong> creates DnB songs from random video clips (as well as their own tracks). They are <em>ridiculously</em> talented, hear for yourself: <a href="https://www.youtube.com/watch?v=hHCTTa8UP9U">Bike Alarm</a> and <a href="https://www.youtube.com/watch?v=or76qIUqeVo">Sunken</a>.</li>
 			<li><strong>Pat’s Soundhouse</strong> made a glorious khaen performance that starts off as a <a href="https://www.youtube.com/watch?v=jcutNFPwXPE">car alarm</a> but ends up being so much more than that.</li>
 		</ul>
-		{{ await floatsters('music', 500, 500) }}
+		{{ await floatsters(itemsBySection.music, 'music', 500, 500) }}
 	</div>
 </section>
 
@@ -950,7 +922,7 @@ itemsBySection: {
 		<p>
 			I made some time for some gaming here and there (which, compared to all other media, is a lot, when I think about it…), and it is good to see it’s been pretty diverse for me this year between adventure, puzzle, and… wheeled sports? Not included below are my (mostly) daily puzzles like <a href="https://tiledwords.com/puzzles/daily">Tiled Words</a>, <a href="https://www.morningbrew.com/games/">(mini) crosswords</a>, and <a href="https://sudoku.com/killer/expert/">expert killer sudoku</a>. I’m also really looking forward to 2026 with a few specific games like <strong>Control: Resonant</strong>, and <strong>Star Wars: Galactic Racer</strong> (and yes, <strong>GTA VI</strong>, too), in addition to my backlog, such as <strong>A Plague Tale: Requiem</strong> and <strong>Stray</strong>, and maybe <strong>Disco Elysium</strong>.
 		</p>
-		{{ await floatsters('games', 600, 800) }}
+		{{ await floatsters(itemsBySection.games, 'games', 600, 800) }}
 	</div>
 </section>
 

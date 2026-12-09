@@ -314,11 +314,18 @@
 	}
 
 	.floatster[data-image-only] {
+		--FL-em: 1em;
+
 		& .floatster-list {
 			display: block;
 
 			text-align: center;
 			text-wrap: balance;
+			font-size: 0;
+
+			& > * {
+				font-size: var(--FL-em);
+			}
 		}
 
 		& .floatster-item {
@@ -337,6 +344,12 @@
 		& .floatster-contents {
 			display: none;
 		}
+	}
+
+	@property --FL-em {
+		syntax: '<length-percentage>';
+		inherits: true;
+		initial-value: 16px;
 	}
 {{ /set }}
 
@@ -417,8 +430,46 @@
 				allFloatsters.forEach(f => f.removeAttribute('data-image-only'));
 			}
 		});
+
+		document.addEventListener('keyup', (e) => {
+			if (e.key.toUpperCase() === 'C') {
+				if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+					document.getElementById('nodesc').click();
+				}
+			}
+		});
 	});
 {{ /set }}
+
+{{ export async function getYearnotesCustomisation(description) }}
+<div class="legendary | hide-when-nojs">
+	<div class="legendary-label | h3">Content customisation</div>
+	<div class="legendary-content | flow | fontSize-smaller" data-flow-space="s">
+		<p>{{ description }} You can toggle the commentary off with the button below, or by pressing <kbd>C</kbd> if you have a keyboard handy.</p>
+
+		{{ component 'cta', {
+			iconStack: {
+				idle: 'visible',
+				pressed: 'hidden',
+			},
+			iconClass: 'button-icon',
+			iconBefore: true,
+			label: {
+				aria: 'Toggle media diet commentary',
+				text: `View media diet commentary:
+				<span class="cellstack cellstack--inline | fontFamily-monospace">
+					<span class="button-content--idle">ON</span>
+					<span class="button-content--pressed">OFF</span>
+				</span>`
+			},
+			safeLabel: true,
+			ctaType: 'button',
+			ctaClass: 'linecap-auto',
+			ctaAttr: 'data-persist-pressed-style data-toggle-pressed aria-pressed="false" id="nodesc"',
+		} }}
+	</div>
+</div>
+{{ /export }}
 
 {{ export async function getYearnotesCSS }}
     {{ yearnotesCSS |> await cssmin }}
