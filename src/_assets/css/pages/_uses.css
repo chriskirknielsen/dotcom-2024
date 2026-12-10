@@ -19,6 +19,8 @@
 	margin-block-end: calc(var(--MACOSDOCK-padding) * 0.5);
 	margin-inline: auto;
 
+	color: #fff; /* To set a proper currentColor due to the background-color */
+
 	&::before {
 		content: '';
 		position: absolute;
