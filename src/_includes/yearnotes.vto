@@ -423,7 +423,7 @@
 			const target = e.currentTarget;
 			const wasPressed = target.getAttribute('aria-pressed') === 'true';
 			const isPressed = !wasPressed;
-			const allFloatsters = Array.from(document.querySelectorAll('.fullsection-content .floatster'));
+			const allFloatsters = Array.from(document.querySelectorAll('.floatster'));
 			if (isPressed) {
 				allFloatsters.forEach(f => f.setAttribute('data-image-only', ''));
 			} else {

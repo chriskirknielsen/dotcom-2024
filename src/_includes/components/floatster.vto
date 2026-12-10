@@ -10,7 +10,11 @@
 		{{ /if }}
 		<li class="floatster-item" style="{{ itemStyle |> join(';') }}">
 			{{ if item.image }}
-				{{ set imageUrl = item.image |> toCloudinary('c_pad,w_250') }}
+				{{ if item.image.includes('://') }}
+					{{ set imageUrl = item.image |> toCloudinary('c_pad,w_250') }}
+				{{ else }}
+					{{ set imageUrl = item.image |> toNetlifyImage({ w: 250 }) }}
+				{{ /if }}
 				{{ if item.link }}<a href="{{ item.link }}" class="floatster-media" aria-label="{{ item.title |> escape }} on {{ new URL(item.link).host.replace(/^www\./i, '') }}">{{ else }}<div class="floatster-media">{{ /if }}
 				<hyper-card>
 					<img
