@@ -504,7 +504,7 @@ const designs = [
 			RedBubble: 'https://www.redbubble.com/i/sticker/Certified-Baldie-by-ckirknielsen/179794107/7sgk',
 		},
 		tags: [],
-		date: '2026-04-0114',
+		date: '2026-04-14',
 		accent: '#0081c1',
 		mockup: 'sticker',
 	},
