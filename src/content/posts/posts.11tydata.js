@@ -5,17 +5,29 @@ export default {
 	time: '00:00:00',
 	eleventyComputed: {
 		date: function (data) {
-			const date = new Date(data.date || data.page.date);
+			let date = new Date(data.date);
+
+			// Some cases will have undefined dates, not too sure what changed in 4.0.0-alpha.11
+			if (isNaN(date.valueOf())) {
+				// Extract the date manually from the original file (all should be either YYYY-MM-DD-slug.md or YYYY-MM-DD-slug/index.md)
+				const extractedIsoDate = data.page.inputPath
+					.split('/')
+					.find((s) => s.includes(data.page.fileSlug))
+					.slice(0, '0000-00-00'.length);
+				date = new Date(extractedIsoDate);
+			}
+
+			// If a time is provided, override the midnight time with it
 			if (data.time) {
 				const datetime = new Date(date.toISOString().replace('00:00:00', data.time)); // A little faster than individually replacing hours/minutes/seconds
-				if (datetime !== 'Invalid DateTime') {
+				if (isNaN(datetime.valueOf()) === false) {
 					return datetime;
 				}
 			}
 			return date;
 		},
 		year: function (data) {
-			return new Date(data.date || data.page.date).getFullYear();
+			return new Date(data.page.date || data.date).getFullYear();
 		},
 		permalink: function (data) {
 			let baseSlug = data.slug; // By default, use the provided slug, if any (considered a hardcoded override, so no other logic should run if this exists)
@@ -42,7 +54,7 @@ export default {
 			return this.toPath([data.assets.images, 'metaimage-blog.jpg']);
 		},
 		ogImageSummary: function (data) {
-			const date = new Date(data.date || data.page.date);
+			const date = new Date(data.page.date || data.date);
 			if (data.time) {
 				const datetime = new Date(date.toISOString().replace('00:00:00', data.time));
 				if (datetime !== 'Invalid DateTime') {
