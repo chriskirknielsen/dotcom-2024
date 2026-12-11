@@ -1,7 +1,6 @@
 ---
 title: 'CSS Grid with a preferred column count'
 summary: Set up a CSS grid with a specific ideal number of columns.
-date: 2022-09-13
 tags: [quick-tip, css]
 ---
 
