@@ -25,7 +25,7 @@ export default function (eleventyConfig, options = {}) {
 		throw new Error('The `options` argument expects a `pathToCss` property (string or string[]) to pass in CSS.');
 	}
 
-	if (!Array.isArray(config.pathToCss)) {
+	if (Array.isArray(config.pathToCss) === false) {
 		config.pathToCss = [config.pathToCss];
 	}
 

@@ -18,9 +18,9 @@ export default async function (settings) {
 	let infoDateMarkers = settings.infoDateMarkers;
 	if (infoDateMarkers.length === 0) {
 		throw new Error('The `infoDateMarkers` cannot be empty.');
-	} else if (!Array.isArray(infoDateMarkers) && typeof infoDateMarkers !== 'string') {
+	} else if (Array.isArray(infoDateMarkers) === false && typeof infoDateMarkers !== 'string') {
 		throw new Error('The `infoDateMarkers` must be a string or an array of strings.');
-	} else if (!Array.isArray(infoDateMarkers) && typeof infoDateMarkers === 'string') {
+	} else if (Array.isArray(infoDateMarkers) === false && typeof infoDateMarkers === 'string') {
 		infoDateMarkers = [infoDateMarkers]; // We need this to be an array
 	}
 	const getInfo = settings.getInfo;
