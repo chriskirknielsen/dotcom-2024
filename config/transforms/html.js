@@ -56,6 +56,11 @@ export default function (eleventyConfig, options = {}) {
 
 		// Skip beautifying in dev mode
 		if (BUILD_CONTEXT === 'DEV') {
+			// While we're here, let's emit a warning if a link goes to localhost
+			if (content.includes('href="http://localhost:2024')) {
+				console.warn(`⚠️ ${outputPath} has a localhost:2024 reference!`);
+			}
+
 			return content;
 		}
 
