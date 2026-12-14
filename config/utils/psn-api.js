@@ -1,6 +1,6 @@
 import 'dotenv/config';
 import apiCache from './api-cache.js';
-import { exchangeNpssoForAccessCode, exchangeAccessCodeForAuthTokens, getUserTitles } from 'psn-api';
+import { exchangeNpssoForAccessCode, exchangeAccessCodeForAuthTokens, getUserTitles, getUserTrophiesForSpecificTitle } from 'psn-api';
 
 const PSN_API_MAX_PAGE_SIZE = 800; // This is a hardcoded limit to the number of titles that can be returned in a single getUserTitles call
 const psnApiPageSize = Math.min(500, PSN_API_MAX_PAGE_SIZE); // Preferred page size, but not more than the max
@@ -46,4 +46,16 @@ export default async function () {
 	});
 
 	return cachedData;
+}
+
+/** Returns the trophy data for one or more titles (comma-separated) */
+export async function quickGetPsnCommIdByTitle(titleId) {
+	// Set up access to the PSN API
+	const accessCode = await exchangeNpssoForAccessCode(process.env.PLAYSTATION_NPSSO_TOKEN);
+	const authorization = await exchangeAccessCodeForAuthTokens(accessCode);
+	const titles = (await getUserTrophiesForSpecificTitle(authorization, 'me', { npTitleIds: titleId, includeNotEarnedTrophyIds: true }).then((data) => data.titles)) || [];
+	for (let title of titles) {
+		console.log(title.trophyTitles); // This is just for convenience so it can just be logged into the console
+	}
+	return titles;
 }

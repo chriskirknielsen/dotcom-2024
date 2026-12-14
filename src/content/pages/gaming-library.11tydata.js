@@ -1,7 +1,15 @@
 import 'dotenv/config';
 import getPsnTrophyData from '../../../config/utils/psn-api.js';
+import { quickGetPsnCommIdByTitle } from '../../../config/utils/psn-api.js';
 import notionDatabaseQuery from '../../../config/utils/notion-db.js';
 import { toCloudinary } from '../../../config/utils/image-transforms.js';
+
+// To quickly grab a npCommunicationId for a game's trophy data via the ID in the PS Store (e.g. `PPSA01547_00`):
+// quickGetPsnCommIdByTitle(`PPSA01547_00`); // GTA VI PAL
+// quickGetPsnCommIdByTitle(`CUSA03041_00`); // RDR2 PS4 NTSC
+// quickGetPsnCommIdByTitle(`PPSA01546_00`); // Call of the Sea
+// quickGetPsnCommIdByTitle(`PPSA20396_00`); // AC Shadows
+// quickGetPsnCommIdByTitle(`PPSA01768_00`); // Hitman WOA
 
 const regions = {
 	FR: 'France',
