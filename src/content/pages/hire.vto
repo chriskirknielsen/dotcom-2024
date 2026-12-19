@@ -172,7 +172,7 @@
     } }}
 </div>
 
-<section role="region" class="flow" aria-label="Bullet point version" data-cv-version="bullet">
+<section class="flow" aria-label="Bullet point version" data-cv-version="bullet">
     <h2>Professional</h2>
     <ul>{{ await getResumeList(cv.pro) }}</ul>
 
@@ -209,7 +209,7 @@
 
 <hr class="hero-like" data-cv-switcher-prop="hide">
 
-<section role="region" class="flow" aria-label="Nicely written version" data-cv-version="written" data-cv-switcher-prop="hide">
+<section class="flow" aria-label="Nicely written version" data-cv-version="written" data-cv-switcher-prop="hide">
     <h2 data-cv-switcher-prop="hide">Or in a few sentences…</h2>
     {{ set writeUpMarkup |> markdown }}
     I have over {{ expYears }} years experience working as a creative developer, or “design engineer”, meaning I can code and design, keeping an eye on details (including typography!), though my official title is currently **senior front-end developer**.

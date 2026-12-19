@@ -269,8 +269,8 @@
 }
 ---
 
-<div class="legendary | hide-when-nojs">
-	<div class="legendary-label | h3">Content customisation</div>
+<section class="legendary | hide-when-nojs" aria-labelledby="concerts-stub-customisation">
+	<h2 class="legendary-label | h3" id="concerts-stub-customisation">Content customisation</h2>
 	<div class="legendary-content | flow | fontSize-smaller" data-flow-space="s">
 		<p>
 			I collected my ticket stubs, before they went all-digital, but time was not kind to every one of them.
@@ -295,7 +295,7 @@
 			ctaAttr: 'data-persist-pressed-style data-toggle-pressed aria-pressed="false" id="plaintext-stubs"',
 		} }}
 	</div>
-</div>
+</section>
 
 <ol class="event-list">
 {{ for i, event of events.sort((a, b) => b.date.localeCompare(a.date)) }}

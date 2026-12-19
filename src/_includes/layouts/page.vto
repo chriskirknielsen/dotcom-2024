@@ -17,7 +17,7 @@
 	<section class="container flow" aria-labelledby="hero-heading">
 		{{ if toc }}
 			<nav class="toc | flow" aria-labelledby="toc-title" {{ if staticToc }} data-static-toc{{ /if }}>
-				<h3 class="toc-title" id="toc-title">Table of Contents</h3>
+				<h2 class="toc-title | h3" id="toc-title">Table of Contents</h2>
 				{{ content |> assignHeadingAnchors |> autoToc('toc-list | fontSize-small') }}
 			</nav>
 		{{ /if }}
