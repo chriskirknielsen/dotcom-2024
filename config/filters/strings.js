@@ -13,7 +13,8 @@ export default function (eleventyConfig) {
 
 	/** Calculates a factor to use to have a smaller ratio for larger strings */
 	eleventyConfig.addFilter('sizeFactor', function (string) {
-		string = string || '';
+		string = String(string || ''); // Make sure it's a string
+		string = string.replace(/(<([^>]+)>)/gi, ''); // Strip HTML tags
 		const minWords = 5;
 		const maxWords = 10;
 		const minLetters = 24;

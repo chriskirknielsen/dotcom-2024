@@ -1,7 +1,7 @@
 ---js
 {
 	title: 'Curriculum Vitæ',
-    heroTitle: 'Curriculum<wbr> Vitæ',
+    heroTitle: 'Curri<wbr>culum <span class="visually-hidden">Vitæ</span> <span aria-hidden="true">Vi<span class="hero-heading--vitae">tæ</span></span>',
 	heroSub: 'The résumé of a creative developer who is a total CSS nerd',
 	summary: 'The résumé of Christopher Kirk-Nielsen: a creative developer who is a total CSS nerd',
 	permalink: '/hire/',
@@ -220,6 +220,9 @@
     {{ /set }}
     {{ writeUpMarkup }}
 </section>
+
+{{# Makes the "tæ" in "Vitæ" look better for themes with uppercase hero headings #}}
+<style>html:is([data-theme="cyberpunk"], [data-theme="director"]) .hero-heading--vitae { letter-spacing: -0.125em; }</style>
 
 <script>
 {{ js 'resumeScript' }}
