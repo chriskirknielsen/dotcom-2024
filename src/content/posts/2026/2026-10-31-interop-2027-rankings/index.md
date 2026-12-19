@@ -14,7 +14,7 @@ I re-implement this with block layout and inline-flex elements too often. Just g
 2. [CSS `if()` function](https://github.com/web-platform-tests/interop/issues/1343).
 This would be so good to have for my theming shenanigans. And a thousand other things.
 3. [CSS `filter(image, ...filters)`](https://github.com/web-platform-tests/interop/issues/1449).
-How many times have set up pseudo-elements just to lower the opacity of a background image? That’s right, too many.
+How many times have I set up pseudo-elements just to lower the opacity of a background image? That’s right, too many.
 4. [CSS gap decorations](https://github.com/web-platform-tests/interop/issues/1374).
 No more hacky pseudo-elements with `overflow: clip` and negative margins… yeah count me in.
 5. [CSS `corner-shape` property](https://github.com/web-platform-tests/interop/issues/1368).
