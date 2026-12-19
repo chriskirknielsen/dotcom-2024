@@ -20,13 +20,13 @@ No more hacky pseudo-elements with `overflow: clip` and negative margins… yeah
 5. [CSS `corner-shape` property](https://github.com/web-platform-tests/interop/issues/1368).
 Mainly just for this site’s Cyberpunk theme buttons, but I think it’ll be great to have these tools.
 6. [CSS `object-view-box` property](https://github.com/web-platform-tests/interop/issues/1385).
-I would have used this in my Uncharted 2 article to create a spritesheet. (also that's ✌️“my”✌️ proposal so you know I’d use it)
+I would have used this in my Uncharted 2 article to create a spritesheet. (also that’s ✌️“my”✌️ proposal so you know I’d use it)
 7. [Targeted SVG improvements](https://github.com/web-platform-tests/interop/issues/1469).
 Hell yeah SVG. Always happy to see SVG get some love, it needs it.
 8. [CSS `box-decoration-break` without a vendor prefix](https://github.com/web-platform-tests/interop/issues/1391).
 Let’s get rid of vendor prefixes, it’s 2026, come on.
 9. [Improve CSS `sibling-count()` and `sibling-index()` functions interop.](https://github.com/web-platform-tests/interop/issues/1460)
-Yeah let's get this one cleaned up, I know I sure would be happy not to have to add `style="--i: {​{ index }​}"` in my templates!
+Yeah let’s get this one cleaned up, I know I sure would be happy not to have to add `style="--i: {​{ index }​}"` in my templates!
 10. [Element-scoped view transitions](https://github.com/web-platform-tests/interop/issues/1419).
 While not desperately needed, I would definitely use view transitions more if I could reliable scope them, including on this here site.
 11. [Customizable/stylable `<select>`](https://github.com/web-platform-tests/interop/issues/1393).
@@ -34,9 +34,9 @@ We’ve wanted this for a while (20+ years?), and now it can be done without bre
 12. [CSS `reading-flow` and `reading-order` properties](https://github.com/web-platform-tests/interop/issues/1349).
 Let’s get this done before masonry.
 13. [CSS grid lanes (masonry)](https://github.com/web-platform-tests/interop/issues/1445).
-I’ve needed this more than a few times, and it's almost ready everywhere anyways, except that we need the `reading-*` properties above to be done… seems like that was pushed back despite concerns. (because accessibility is 👏 not 👏 increasing 👏 shareholder 👏 value!)
+I’ve needed this more than a few times, and it’s almost ready everywhere anyways, except that we need the `reading-*` properties above to be done… seems like that was pushed back despite concerns. (because accessibility is 👏 not 👏 increasing 👏 shareholder 👏 value!)
 14. [CSS `interpolate-size` property and `calc-size()` function](https://github.com/web-platform-tests/interop/issues/1373).
-I’d love to use more complex calculations in some cases so I'm interested! And of course, animating disclosure widgets…
+I’d love to use more complex calculations in some cases so I’m interested! And of course, animating disclosure widgets…
 15. [CSS `random()` function](https://github.com/web-platform-tests/interop/issues/1354).
 Oh yeah this one would let me remove some weird trigonometry-based calculations to get pseudo-random results! (e.g., my concert tickets are tinted via `--hue: calc(mod(5 * var(--i), 7) * 42 * 1deg)`)
 16. [JavaScript `Temporal`](https://github.com/web-platform-tests/interop/issues/1381).
@@ -46,7 +46,7 @@ If we cannot have `@custom-media`, this might help fill the gap in the meantime.
 18. [CSS scroll snap events](https://github.com/web-platform-tests/interop/issues/1345).
 Already using these as progressive enhancements for custom “carousels” (but not CSS carousels because last I checked those still suuuuuck).
 19. [CSS `@function`](https://github.com/web-platform-tests/interop/issues/1357).
-Getting near the end of the list so you know it’s not essential, but… damn if it wouldn't be super useful to deduplicate some code! (I could use it instead of `if()` for theming, actually… I’ll take whatever gets baseline first I guess)
+Getting near the end of the list so you know it’s not essential, but… damn if it wouldn’t be super useful to deduplicate some code! (I could use it instead of `if()` for theming, actually… I’ll take whatever gets baseline first I guess)
 20. [HTML `focusgroup` attribute](https://github.com/web-platform-tests/interop/issues/1348).
 I’ve created more than a few “tab-like” components, and handling the focus in JS is a nightmare, so I’m all for it, even though it’s not really in all browsers for interop, and rather just a draft spec or something… but I am interested!
 
@@ -56,7 +56,7 @@ Note that I initially had about 30+ items but I’ve reduced the list a little b
 
 We all have different lists, can you believe it?
 
-- [Stuart Robson: ... And That's My Rank! 2027 Edition](https://www.alwaystwisted.com/articles/and-thats-my-rank-2027-edition)
+- [Stuart Robson: ... And That’s My Rank! 2027 Edition](https://www.alwaystwisted.com/articles/and-thats-my-rank-2027-edition)
 - [Ana Rodrigues: My Interop feature ranking](https://ohhelloana.blog/my-interop-2027/) (I love the context-dependent lists!)
 - [Tyler Sticka: My Interop 2027 Ranking](https://tylersticka.com/journal/interop-2027-rank/)
 - [Sara Soueidan: My top picks for Interop 2027](https://www.sarasoueidan.com/blog/interop-2027-rankings/)

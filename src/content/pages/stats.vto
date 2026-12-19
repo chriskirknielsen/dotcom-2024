@@ -216,7 +216,7 @@
 	}, {});
 	const maxPostInYear = Math.max.apply(null, Object.values(postsByYear));
 	const yearsList = Object.keys(postsByYear).sort();
-	const wordsByPost = posts.map(p => p.rawInput.replace(/```.+```/gs, '').split(' ')); // Try to remove code blocks, probably misses a bit, but it's an average anyways, who cares?
+	const wordsByPost = posts.map(p => p.rawInput.replace(/```.+```/gs, '').split(' ')); // Try to remove code blocks, probably misses a bit, but who'’'s counting anyways?
 	const wordCountByPost = wordsByPost.map(p => p.length);
 	const wordCountTotal = wordCountByPost.reduce((p, c) => p + c, 0);
 	const wordCountAverage = Math.round(wordCountTotal / posts.length);
