@@ -26,7 +26,7 @@ Hell yeah SVG. Always happy to see SVG get some love, it needs it.
 8. [CSS `box-decoration-break` without a vendor prefix](https://github.com/web-platform-tests/interop/issues/1391).
 Let’s get rid of vendor prefixes, it’s 2026, come on.
 9. [Improve CSS `sibling-count()` and `sibling-index()` functions interop.](https://github.com/web-platform-tests/interop/issues/1460)
-Yeah let's get this one cleaned up, I know I sure would be happy not to have to add `style="--i: {​{ index }​}` in my templates!
+Yeah let's get this one cleaned up, I know I sure would be happy not to have to add `style="--i: {​{ index }​}"` in my templates!
 10. [Element-scoped view transitions](https://github.com/web-platform-tests/interop/issues/1419).
 While not desperately needed, I would definitely use view transitions more if I could reliable scope them, including on this here site.
 11. [Customizable/stylable `<select>`](https://github.com/web-platform-tests/interop/issues/1393).
