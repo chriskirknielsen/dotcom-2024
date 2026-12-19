@@ -422,6 +422,7 @@ hr {
 
 			order: 10;
 		}
+
 		& > :last-child {
 			order: 11;
 		}

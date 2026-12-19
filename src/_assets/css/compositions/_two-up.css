@@ -1,0 +1,16 @@
+.two-up {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--size-xl);
+	align-items: flex-start;
+
+	& > * {
+		flex-grow: var(--two-up-grow, 1);
+		flex-basis: calc((var(--layout-breakpoint, 42rem) - 100%) * 999);
+	}
+
+	&[data-upsize='start'] > :first-child,
+	&[data-upsize='end'] > :last-child {
+		--two-up-grow: 2;
+	}
+}

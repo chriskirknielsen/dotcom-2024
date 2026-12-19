@@ -13,7 +13,7 @@ export default {
 				const extractedIsoDate = data.page.inputPath
 					.split('/')
 					.find((s) => s.includes(data.page.fileSlug))
-					.slice(0, '0000-00-00'.length);
+					.slice(0, 'YYYY-MM-DD'.length);
 				date = new Date(extractedIsoDate);
 			}
 
@@ -51,16 +51,16 @@ export default {
 			if (data.permalink) {
 				return this.toOgImage(data);
 			}
+
 			return this.toPath([data.assets.images, 'metaimage-blog.jpg']);
 		},
 		ogImageSummary: function (data) {
 			const date = new Date(data.page.date || data.date);
-			if (data.time) {
-				const datetime = new Date(date.toISOString().replace('00:00:00', data.time));
-				if (datetime !== 'Invalid DateTime') {
-					const formattedDate = this.dateFormat(datetime, { format: 'nice' });
-					return `Posted ${formattedDate}`;
-				}
+			const time = data.time || '00:00:00'; // Defaults to midnight
+			const datetime = new Date(date.toISOString().replace('00:00:00', time));
+			if (isNaN(datetime.valueOf()) === false) {
+				const formattedDate = this.dateFormat(datetime, { format: 'nice' });
+				return `Posted ${formattedDate}`;
 			}
 			return null;
 		},

@@ -833,12 +833,6 @@ html[data-theme='director'] {
 		text-transform: uppercase;
 	}
 
-	& .hero-sub {
-		& time {
-			color: var(--color-accent-alt);
-		}
-	}
-
 	& .callout {
 		--CALLOUT-border-width: 0px;
 		--callout-color: var(--color-surface-alt);

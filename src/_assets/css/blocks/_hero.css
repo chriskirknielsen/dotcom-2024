@@ -21,7 +21,7 @@ hr.hero-like {
 	font-size: calc(var(--typeScale-3) * var(--HERO-title-factor, 2) * var(--HERO-title-scaling, 1));
 }
 
-.hero-sup > time {
+:is(.hero-sup, .hero-sub) > time {
 	font-variant-caps: all-petite-caps;
 }
 
