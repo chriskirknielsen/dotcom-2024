@@ -44,7 +44,7 @@
 	}
 
 	/* Add a big ol' gap above new headings */
-	& > :where(:not(h1, h2, h3, h4) + :is(h1, h2, h3, h4)) {
+	& > :where(:not(h1, h2, h3, h4, hr) + :is(h1, h2, h3, h4)) {
 		--flow-space: var(--size-2xl);
 	}
 
