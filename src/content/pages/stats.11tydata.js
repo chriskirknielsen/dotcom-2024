@@ -1,5 +1,10 @@
 const stravaActivities = [
 	{
+		date: '2026-12-20T08:19:00Z',
+		distance: 8760,
+		duration: 3840,
+	},
+	{
 		date: '2026-11-29T08:02:00Z',
 		distance: 7530,
 		duration: 3063,
@@ -556,12 +561,13 @@ const stravaActivities = [
 		duration: 2711,
 	},
 	{
-		location: 'Lyon, France', // Probably?
+		location: 'Lyon, France',
 		date: '2023-08-10T05:42:23Z',
 		distance: 11463.7,
 		duration: 4920,
 	},
 	{
+		location: 'Lyon, France',
 		date: '2023-08-08T06:14:01Z',
 		distance: 3576.7,
 		duration: 1434,
