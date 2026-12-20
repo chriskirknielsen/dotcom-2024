@@ -89,3 +89,7 @@
 :where(main .container > p:not([class])) {
 	margin-inline-end: calc(min(2.5vi, var(--layout-gutter)) / -3); /* A subtle and neat idea from https://blog.kizu.dev/uneven-inline-paddings/ */
 }
+
+.inline-size-container {
+	container-type: inline-size;
+}
