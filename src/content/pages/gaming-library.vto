@@ -21,6 +21,8 @@
 }
 ---
 
+{{ import { starRatingTemplate } from "../../_includes/globals.vto" }}
+
 {{ echo |> markdown }}
 	Drawing _a little_ inspiration from [Robb Knight’s list](https://rknight.me/collections/games/), here’s my mostly accurate collection of video games (many of which are collecting something of their own: dust!). Games for more recent consoles are mostly digital copies, as I just do not have space for physical copies.
 {{ /echo }}
@@ -412,7 +414,9 @@
 					{{ injectsvg 'star', { id: 'svg-star-icon', class: 'inline-icon linecap-auto' } }}
 					<span>Rating</span>
 				</dt>
-				<dd data-slot-show="rating" data-slot-computed="rating"></dd>
+				<dd data-slot-show="rating" data-slot-computed="rating">
+					{{ await starRatingTemplate }}
+				</dd>
 
 				<dt data-slot-show="subItems" class="grouper grouper--icon-text-pair">
 					{{ svg 'subfolders', { class: 'inline-icon linecap-auto' } }}
