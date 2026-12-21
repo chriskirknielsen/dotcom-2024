@@ -102,6 +102,7 @@ class ThemePicker extends HTMLElement {
 		const isSameTheme = isSameThemeKey || isDefaultSameTarget || isDefaultSameSource; // If the visual result is the same, skip the transition
 		const useFallback =
 			isSameTheme || skipViewTransition || !document.startViewTransition || typeof ViewTransitionTypeSet !== 'function' || this.getPreferredMotion() === 'reduce';
+		const shouldPlayJingle = !isSameTheme && theme !== 'custom' && this.playThemeJingle && !document.hidden && !skipViewTransition; // Play jingle for non-custom themes when not muted and when the tab is active
 
 		// Interrupt any currently-playing jingle
 		if (this.jingle) {
@@ -110,8 +111,7 @@ class ThemePicker extends HTMLElement {
 			delete this.jingle;
 		}
 
-		// Play jingle for non-custom themes when not muted
-		if (!isSameTheme && theme !== 'custom' && this.playThemeJingle) {
+		if (shouldPlayJingle) {
 			const themeKey = theme || this.defaults[this.getPreferredScheme()];
 
 			// If the jingle hasn't played before, create a reference to it that can be reused

@@ -82,3 +82,10 @@ if (themes.has(themeOverride)) {
 }
 
 themes.save(themeOverride || themes.get(), true); // Skip the view transition on page load
+
+// If the theme was switched in another tab, sync them up
+window.addEventListener('storage', (e) => {
+	if (e.key === themes.store && e.oldValue !== e.newValue) {
+		themes.save(e.newValue, true);
+	}
+});
