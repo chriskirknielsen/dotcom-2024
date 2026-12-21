@@ -5,8 +5,8 @@
 	permalink: '/ai-policy/',
 	tags: ['_og'],
 	toc: true,
-	date: 'git Last Modified',
 	eleventyComputed: {
+		date: (data) => (data.buildContext === 'DEV') ? 'Last Modified' : 'git Last Modified',
 		summary: function (data) {
 			return `My approach to artificial intelligence (last updated ${this.dateFormat(data.page.date.toISOString(), { format: 'nice' })})`;
 		},

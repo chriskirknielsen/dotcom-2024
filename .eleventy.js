@@ -45,6 +45,9 @@ const purgeCssList = {
 
 /** @param {import('@11ty/eleventy/UserConfig').default} eleventyConfig */
 export default async function (eleventyConfig) {
+	//* Global data
+	eleventyConfig.addGlobalData('buildContext', BUILD_CONTEXT);
+
 	//* Markdown library override to use across all MD operations
 	const mditInstance = new markdownIt();
 	eleventyConfig.setLibrary('md', mditInstance);

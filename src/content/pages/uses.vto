@@ -6,9 +6,9 @@
 	tags: ['_slash', '_og'],
 	templateEngineOverride: 'vto,md',
 	toc: true,
-	date: 'git Last Modified',
 	ogImageTitle: '/uses',
 	eleventyComputed: {
+		date: (data) => (data.buildContext === 'DEV') ? 'Last Modified' : 'git Last Modified',
 		ogImageSummary: 'My frequently used tools',
 		summary: function (data) {
 			return `My frequently used tools (last updated ${this.dateFormat(data.page.date.toISOString(), { format: 'monthAndYear' })})`;
