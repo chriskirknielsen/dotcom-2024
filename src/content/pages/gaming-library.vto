@@ -94,6 +94,11 @@
 					if (game.title.includes('CONTROL')) { game._accentColor = '#f99'; }
 					else if (game.title.includes('Grand Theft Auto') && game.title.toUpperCase().includes('VI')) { game._accentColor = '#ff99f9'; } // GTA 6 and Vice City (Stories)
 					else if (game.title.includes('Deus Ex') || game.title.startsWith('Ghost of')) { game._accentColor = '#ffe38d'; }
+
+					
+					// Keep numbers (Arabic or Roman) before colons "grouped" with the preceding text to prevent orphaned numbers
+					//? e.g. "Foo Bar 3: Quxbuz" should line-break after ":", not before "3"
+					game.title = game.title.replace(/(.*[A-Za-z]+) ((?:X?(?:I{1,3}|IV|V|VI{0,3}|IX|X))|[1-9]+): (.+)/, `$1 $2: $3`);
 				}}
 				<li
 					class="gaming-box-wrap"
@@ -341,7 +346,6 @@
 	</div>
 {{ /if }}
 </div>
-
 
 <template id="gaming-details-dialog-template" data-trophy-svg-id="icon-psn-trophy">
 	<div class="gaming-details-dialog-inner | dialog-inner flow" style="--flow-space: var(--size-s);">

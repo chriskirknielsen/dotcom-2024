@@ -311,7 +311,6 @@
 	& .gaming-box-wrap {
 		&[data-gaming-branding='old'] {
 			--box-front-branding-position: row;
-			--box-front-branding-ratio: 44/634;
 			--game-spine-top-text: #2c2e31;
 			--game-spine-top-bg: #d85454;
 			--box-front-branding-ratio: 43/631;
@@ -325,6 +324,10 @@
 
 			& .gaming-spine-logo {
 				max-inline-size: 95%;
+			}
+
+			& .gaming-front::before {
+				block-size: calc(100% - var(--box-cover-padding-block-start, 0%));
 			}
 		}
 

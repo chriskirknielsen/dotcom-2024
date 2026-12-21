@@ -10,7 +10,7 @@
 		slug: slug,
 		items: list.map((item) => {
 			if (slug !== 'games') { return item; }
-			return { ...item, detail: `${getPlatformIcon(item.platform)} ${item.detail}`, }
+			return { ...item, detail: `${getPlatformIcon(item.platform)} ${item.detail}` }
 		}),
 		praiseLabel: 'Highly Recommended',
 		praiseIcon: '👍',

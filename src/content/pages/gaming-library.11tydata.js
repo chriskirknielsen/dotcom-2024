@@ -21,6 +21,12 @@ const regions = {
 	EU: 'Europe',
 };
 
+const getPlainText = (value) =>
+	value.rich_text
+		.map((textBlock) => textBlock.plain_text)
+		.join('')
+		.trim();
+
 const gameslibrary = await notionDatabaseQuery({
 	databaseId: process.env.NOTION_DATABASE_ID_LUDOTHEQUE,
 	label: 'gaming-library',
@@ -88,21 +94,18 @@ const gameslibrary = await notionDatabaseQuery({
 				const processedEntry = {
 					id: entry.id,
 					title: props.Title.title.pop().plain_text.replace(/'/, '’'),
-					sortTitle: props['Sort Title'].rich_text.map((textBlock) => textBlock.plain_text).join(''),
-					edition: props.Edition.rich_text.map((textBlock) => textBlock.plain_text).join(''),
+					sortTitle: getPlainText(props['Sort Title']),
+					edition: getPlainText(props.Edition),
 					platform: props.Platform.select?.name,
 					region: regions[props.Region.select?.name] || null,
-					dlc: props.DLC.rich_text.map((textBlock) => textBlock.plain_text).join(''),
+					dlc: getPlainText(props.DLC),
 					discs: props.Discs.number || null,
 					year: props.Year.number || null,
 					rating: props.Rating.number || null,
 					completed: props.Completed.checkbox || false,
 					parentItem: props['Parent item'].relation || [],
 					subItems: props['Sub-item'].relation || [],
-					psnId: props['PSN ID'].rich_text
-						.map((textBlock) => textBlock.plain_text)
-						.join('')
-						.trim(),
+					psnId: getPlainText(props['PSN ID']),
 					boxart:
 						props.Boxart.files.length > 0
 							? {
