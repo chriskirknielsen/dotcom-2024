@@ -45,10 +45,22 @@ export default function (eleventyConfig, options = {}) {
 
 	/** Formats a date and wraps it in a <time> element with the appropriate attribute. */
 	eleventyConfig.addFilter('timeTag', (date, opts = {}) => {
-		const classAttr = opts.regular ? ' class="fontWeight-regular"' : '';
+		const attrs = {};
+		const classes = [];
+		if (opts.regular) {
+			classes.push('fontWeight-regular');
+		}
+		if (opts.className) {
+			classes.push(opts.className);
+		}
+		if (classes.length > 0) {
+			attrs.class = classes.join(' ');
+		}
+
 		const isDuration = Boolean(opts.isDuration);
 		let formatted = '';
 		let dateTime = '';
+
 		if (isDuration) {
 			dateTime = `P${date.hasOwnProperty('d') ? `${date.d}D` : ''}T${['h', 'm', 's']
 				.reduce((p, c) => {
@@ -67,10 +79,16 @@ export default function (eleventyConfig, options = {}) {
 				}, [])
 				.join(' ');
 		} else {
-			dateTime = dateFormat(date);
+			dateTime = dateFormat(date, { format: 'iso' });
 			formatted = dateFormat(date, Object.assign({ format: 'nice' }, opts));
 		}
-		return `<time datetime="${dateTime}"${classAttr}>${formatted}</time>`;
+		attrs.title = dateTime;
+
+		const attrStr = Object.entries(attrs)
+			.map(([name, value]) => ` ${name}="${value}"`)
+			.join('');
+
+		return `<time datetime="${dateTime}"${attrStr}>${formatted}</time>`;
 	});
 
 	eleventyConfig.addFilter('dateDiff', (date1, date2, unit = 'days') => {
