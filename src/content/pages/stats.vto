@@ -14,6 +14,9 @@
 	}
 }
 ---
+{{# Enable dateDiff to be usable in Vento's >-prefixed JS blocks #}}
+{{ function dateDiffer(a, b, unit) }}{{ a |> dateDiff(b, unit) }}{{ /function }}
+
 {{>
 	const svgSizeTpl = { w: 960, h: 240, stroke: 2, font: 14  };
 	const svgChartPadding = svgSizeTpl.font * 2;
@@ -36,10 +39,7 @@
 		}
 		const dataPointCoordinates = [];
 		const allMonthsList = [];
-	}}
-	{{# Briefly exiting the JS block to run the dateDiff filter #}}
-	{{ set dataMonthDelta = firstItemDate |> dateDiff(lastItemDate, 'months') |> Math.ceil }}
-	{{>
+		let dataMonthDelta = Math.ceil(dateDiffer(firstItemDate, lastItemDate, 'months'));
 		const monthlyData = sortedData.reduce((prev, curr) => {
 			const yearAndMonth = getMonthAndYear(getDateStr ? getDateStr(curr) : curr);
 			if (!(yearAndMonth in prev)) { prev[yearAndMonth] = 0; }
