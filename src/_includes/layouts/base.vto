@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html {{ if section }}data-section="{{ section }}"{{ /if }} {{ if themeOverride }}data-theme="_override"{{ /if }} lang="{{ metadata.lang }}" class="no-js">
 	<head>
+		{{ set headInner }}
 		<!--
 		Nice to see you here.
 		Feed your curiosity
 		With these bits of co​de.
 		-->
-		{{ set headInner }}
 		{{# Inline JS (instantly assigns the theme before any paint) #}}
 		{{- if !metadata.nakedJs }}
 		<script>
