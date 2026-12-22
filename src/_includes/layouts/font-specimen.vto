@@ -199,6 +199,6 @@
 		{{ /js }};
 		{{ getBundle 'js', 'fontSpecimenScript' }}
 		</script>
-		{{ if (fontPreventPreviewDownload) }}{{ else }}<script src="../download-preview.js" defer></script>{{ /if }}
+		{{ if (!fontPreventPreviewDownload) }}<script src="../download-preview.js" defer></script>{{ /if }}
 	</body>
 </html>
