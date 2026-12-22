@@ -11,6 +11,6 @@
 
 	&[data-upsize='start'] > :first-child,
 	&[data-upsize='end'] > :last-child {
-		--two-up-grow: 2;
+		--two-up-grow: var(--two-up-upsize-factor, 2);
 	}
 }
