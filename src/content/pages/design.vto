@@ -107,7 +107,7 @@
 const prevPageFilter = sessionStorage.getItem('designFilter') || '';
 const prevPageButton = document.querySelector('.hero a[href$="/designs/"]');
 if (prevPageFilter && prevPageButton) {
-	prevPageButton.href += `#filter:${prevPageFilter}`;
+	prevPageButton.href += `?filter=${prevPageFilter}`;
 }
 </script>
 {{ /if }}
