@@ -1,13 +1,12 @@
 {{ set dateInfo }}
-	<time datetime="{{ date |> dateFormat({ format: 'iso' }) }}" title="{{ date |> dateFormat({ format: 'iso' }) }}">{{ date |> dateFormat({ format: 'nice', lang }) }}</time>
+	{{ date |> timeTag({ lang: lang }) }}
 	{{ if updated }}
 		{{ set updatedDateFormatted = updated |> dateFormat }}
 		{{ set publishedDateFormatted = date |> dateFormat }}
 		<br>
 		<span class="fontSize-tiny">(Updated
 			{{- if updatedDateFormatted !== publishedDateFormatted -}}
-				<time datetime="{{ updated |> dateFormat({ format: 'iso' }) }}" title="{{ updated |> dateFormat({ format: 'iso' }) }}">
-					{{ updated |> dateFormat({ format: 'nice', lang: lang }) }}</time>
+				&#32;{{ updated |> timeTag({ lang: lang }) }}
 			{{- /if }})
 		</span>
 	{{ /if }}
