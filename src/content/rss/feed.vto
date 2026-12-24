@@ -3,7 +3,7 @@ permalink: '/rss.xml'
 eleventyImport:
     collections: ['_posts']
 ---
-{{- set collectionPostsLocale = collections['_posts'] -}}
+{{- set collectionPostsLocale = collections['_posts'].filter(p => !p?.data?.draft) -}}
 <?xml version="1.0" encoding="utf-8"?>
 <?xml-stylesheet href="/rss.xsl" type="text/xsl"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
@@ -11,7 +11,7 @@ eleventyImport:
     <subtitle>{{ metadata.description }}</subtitle>
     <link href="{{ metadata.url }}{{ permalink }}" rel="self"/>
     <link href="{{ metadata.url }}"/>
-    <updated>{{ collectionPostsLocale |> getNewestCollectionItemDate }}</updated>
+    <updated>{{ collectionPostsLocale |> getNewestCollectionItemDate |> dateFormat({ format: 'rfc3339' }) }}</updated>
     <id>{{ metadata.url }}/</id>
     <author>
         <name>{{ metadata.author.name }}</name>
@@ -25,8 +25,8 @@ eleventyImport:
         <entry>
             <title>{{ post.data.title }}</title>
             <link href="{{ absolutePostUrl }}"/>
-            {{- set postDate = post.data && post.data.date ? post.data.date : post.date -}}
-            <updated>{{ postDate |> dateFormat({ format: 'iso', lang: lang }) }}</updated>
+            {{ set postDate = post.data && post.data.date ? post.data.date : post.date -}}
+            <updated>{{ postDate |> dateFormat({ format: 'rfc3339' }) }}</updated>
             <id>{{ absolutePostUrl }}</id>
             <content type="html">
                 {{ set rssOnlyIntro = post.data.rssOnlyIntro || false }}
@@ -37,17 +37,17 @@ eleventyImport:
                         {{ set rssOnlyIntroString = rssOnlyIntro |> trim }}
                     {{ else if (typeof rssOnlyIntro === 'object' && rssOnlyIntro.hasOwnProperty('preset')) }}
                         {{ if (rssOnlyIntro.preset.toUpperCase().trim() === 'ARTDIRECTION' )}}
-                            {{ set rssOnlyIntroString = `🎨 This post is art-directed and will look its very best at the original URL.` }}
+                            {{ set rssOnlyIntroString = `This post is art-directed and will look its very best at the original URL.` }}
                         {{ /if }}
                     {{ /if }}
                     {{ rssOnlyIntroString }}</p>
-                    <hr>
+                    <hr/>
                 {{ /set }}{{ rssOnlyIntroMarkup |> escape }}{{ /if }}
                 {{- set showFullContent = (index <= 10 || post.data.externalUrl) -}}
                 {{ if injectDescription || !showFullContent }}{{ '<p>' |> escape }}{{ await post.data.summary }}{{ '</p>' |> escape }}{{ /if }}
                 {{ if showFullContent }}
                     {{ postTemplateContent |> await htmlToAbsoluteUrls(absolutePostUrl) |> escape }}
-                    {{ if post.data.externalUrl }}{{ (`<p><a href="${post.data.externalUrl}">Read full article on ${post.data.externalHost}</a>.</p>`) |> escape }}{{ /if }}
+                    {{ if post.data.externalUrl }}{{ (`<hr/><p><a href="${post.data.externalUrl}">Read full article on ${post.data.externalHost}</a>.</p>`) |> escape }}{{ /if }}
                 {{ else }}
                     {{ (`<p><a href="${absolutePostUrl}">Read full article: ${post.data.title}</a>.</p>`) |> escape }}
                 {{ /if }}
