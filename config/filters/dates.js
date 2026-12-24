@@ -14,6 +14,9 @@ const dateFormat = (date, opts = {}) => {
 		case 'rfc2822': {
 			return utcDate.toRFC2822();
 		}
+		case 'rfc3339': {
+			return utcDate.toISO({ precision: 'second' }); // No milliseconds in the RFC3339 spec
+		}
 		case 'iso': {
 			return utcDate.toISO();
 		}

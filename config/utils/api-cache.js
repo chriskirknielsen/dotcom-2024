@@ -58,7 +58,7 @@ export default async function (settings) {
 		// If the cached last edit matches the live last edit, return the cached database contents and stop here
 		if (dbLastEdit === cacheLastEdit) {
 			const dbCache = await dbDataCache.getCachedContents('json');
-			console.log(`\x1b[30m[11ty] \x1b[37mAPI Cache — \x1b[34m${apiLabel}: Found and reused cached data.\x1b[0m`);
+			console.log(`\x1b[30m[11ty] \x1b[37mAPI Cache — \x1b[32m${apiLabel}: Found and reused cached data.\x1b[0m`);
 			return dbCache;
 		}
 	}
