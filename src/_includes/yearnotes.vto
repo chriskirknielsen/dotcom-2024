@@ -419,15 +419,38 @@
 			}
 		});
 
+		let isVTset = false;
+		function setVTs () {
+			Array.from(document.querySelectorAll('.floatster-media')).forEach(el => {
+				el.id = el.parentElement.querySelector('hgroup, h3').textContent.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-{1,}/, '').replace(/-{1,}$/, '');
+				el.style.viewTransitionName = `cover-${el.id}`;
+				el.style.viewTransitionClass = 'floatster-poster';
+			});
+			isVTset = true;
+		}
+
 		document.getElementById('nodesc').addEventListener('click', function(e) {
+			const useViewTransition = Boolean(window.matchMedia('(prefers-reduced-motion: no-preference)').matches && document.startViewTransition);
 			const target = e.currentTarget;
 			const wasPressed = target.getAttribute('aria-pressed') === 'true';
 			const isPressed = !wasPressed;
 			const allFloatsters = Array.from(document.querySelectorAll('.floatster'));
-			if (isPressed) {
-				allFloatsters.forEach(f => f.setAttribute('data-image-only', ''));
+			const runChange = () => {
+				if (isPressed) {
+					allFloatsters.forEach(f => f.setAttribute('data-image-only', ''));
+				} else {
+					allFloatsters.forEach(f => f.removeAttribute('data-image-only'));
+				}
+			}
+
+			if (useViewTransition) {
+				if (!isVTset) {
+					setVTs();
+				}
+
+				document.startViewTransition(runChange);
 			} else {
-				allFloatsters.forEach(f => f.removeAttribute('data-image-only'));
+				runChange();
 			}
 		});
 
