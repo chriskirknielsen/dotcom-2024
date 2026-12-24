@@ -64,8 +64,9 @@ export default async function (settings) {
 	}
 
 	// We don't have data we can use, call the full APIs and cache the data
-	console.log(`\x1b[30m[11ty] \x1b[37mAPI Cache — \x1b[36m${apiLabel}: Empty or stale cache, fetching latest data.\x1b[0m`);
+	console.log(`\x1b[30m[11ty] \x1b[37mAPI Cache — \x1b[36m${apiLabel}: Empty or stale cache, fetching latest data...\x1b[0m`);
 	const dbData = await getData(dbInfo);
+	console.log(`\x1b[30m[11ty] \x1b[37mAPI Cache — \x1b[32m${apiLabel}: Data retrieved.\x1b[0m`);
 
 	// If this did change, save the new last edit date value after we know that the database access was successful
 	dbInfoCache.save(dbInfo, 'json');
