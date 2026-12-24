@@ -28,12 +28,16 @@ class CyclingExpander extends HTMLElement {
 		// Capture the contents of the trigger and create a replica as a button
 		const ctaSummary = this.querySelector('[data-expander="trigger"]');
 		const ctaChildren = Array.from(ctaSummary.children);
+		const cyclexInstanceId = 'cyclex-' + (parseInt(Math.random().toPrecision(8).split('.').pop(), 10) + ctaSummary.innerText.length).toString(16);
 		this.ctaButton = this.spawn('button', { className: ctaSummary.className });
+		this.ctaButton.setAttribute('aria-expanded', 'false');
+		this.ctaButton.setAttribute('aria-controls', cyclexInstanceId);
 		this.ctaButton.style.setProperty('--btn-justify-content', ctaSummary.style.getPropertyValue('--btn-justify-content'));
 
 		// Find the fallback
 		const contentWrap = this.querySelector('[data-expander="content"]');
 		this.outputContainer = this.spawn('div', {
+			id: cyclexInstanceId,
 			className: contentWrap.className,
 			hidden: true,
 			innerHTML: `<p data-item="wrap"><span data-item="emoji" aria-hidden="true">&nbsp;</span>&ensp;<span data-item="content">&nbsp;</span></p>`,
@@ -65,7 +69,9 @@ class CyclingExpander extends HTMLElement {
 			if (this.outputContainer.hidden || this.currentItemIndex === -1) {
 				this.outputContainer.hidden = false;
 				this.blockDiv.setAttribute('data-open', 'true');
+				this.ctaButton.setAttribute('aria-expanded', 'true');
 			}
+
 			const wrapEl = this.outputContainer.querySelector('[data-item="wrap"]');
 			const emojiEl = this.outputContainer.querySelector('[data-item="emoji"]');
 			const contentEl = this.outputContainer.querySelector('[data-item="content"]');
