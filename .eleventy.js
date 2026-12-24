@@ -24,8 +24,8 @@ import pageAssetsPlugin from './config/transforms/page-assets.js';
 import htmlTransforms from './config/transforms/html.js';
 
 import markdownIt from 'markdown-it';
-import { EleventyRenderPlugin, BundlePlugin } from '@11ty/eleventy';
-import pluginRss from '@11ty/eleventy-plugin-rss';
+import { RenderPlugin, BundlePlugin } from '@11ty/eleventy';
+import { default as pluginRss, getNewestCollectionItemDate, convertHtmlToAbsoluteUrls } from '@11ty/eleventy-plugin-rss';
 import pluginSyntaxHighlight from '@11ty/eleventy-plugin-syntaxhighlight';
 import { VentoPlugin } from 'eleventy-plugin-vento';
 import EleventyPluginRobotsTxt from 'eleventy-plugin-robotstxt';
@@ -53,7 +53,7 @@ export default async function (eleventyConfig) {
 	eleventyConfig.setLibrary('md', mditInstance);
 
 	//* Plugins
-	eleventyConfig.addPlugin(EleventyRenderPlugin, { accessGlobalData: true });
+	eleventyConfig.addPlugin(RenderPlugin, { accessGlobalData: true });
 	eleventyConfig.addPlugin(BundlePlugin, {
 		toFileDirectory: 'assets',
 		transforms: [
@@ -272,8 +272,10 @@ export default async function (eleventyConfig) {
 		componentsFolder: `./${rootDir}/${includesDir}/components`,
 		isSvgCached: true, //BUILD_CONTEXT === 'LIVE', // While serving locally, set to `false` if editing SVG assets so the cache doesn't persist across builds
 	});
+	eleventyConfig.addFilter('htmlToAbsoluteUrls', convertHtmlToAbsoluteUrls);
+	eleventyConfig.addFilter('getNewestCollectionItemDate', getNewestCollectionItemDate);
 
-	//* Transforms
+	//* Post-processing
 	eleventyConfig.addPlugin(pageAssetsPlugin, {
 		mode: 'directory',
 		postsMatching: [
