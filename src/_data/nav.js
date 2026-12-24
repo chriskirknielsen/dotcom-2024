@@ -18,10 +18,9 @@ const slashPages = [
 	{ path: '/games/', label: '/games' },
 	{ path: '/music/', label: '/music' },
 ];
-const gamesLibrary = { path: '/games/library/', label: 'Gaming Library' };
 
 export default {
-	rss, // Expose it via global data
+	rss,
 	navbar,
 	slashPages,
 	footerGroups: [
@@ -37,9 +36,9 @@ export default {
 			{ path: '/search/', label: 'Search' },
 		],
 		[
-			gamesLibrary,
-			{ path: '/archives/', label: 'Archives' },
-			{ path: '', label: 'Report Issue', isRepoFileLink: true }, // Empty link that gets replaced on every page with the GitHub one
+			{ path: '/reviews/', label: 'Reviews' },
+			{ path: '/games/library/', label: 'Gaming Library' },
+			{ path: '/archives/', label: 'Site Archives' },
 		],
 		[{ ...rss, label: 'RSS' }, ...socialFromEntry],
 		[{ path: '/contact/', label: 'Contact' }],

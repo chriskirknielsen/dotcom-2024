@@ -8,7 +8,7 @@ export default class {
 	}
 
 	async render(data) {
-		const acceptedTags = ['_posts', '_fonts', '_designs', '_projects', '_pages']; // _pages must be last since some of these will _also_ be tagged as a page!
+		const acceptedTags = ['_posts', '_fonts', '_designs', '_projects', '_reviews', '_pages']; // _pages must be last since some of these will _also_ be tagged as a page!
 		let searchData = data.collections.all
 			.filter((content) => {
 				return content.data.permalink !== '/search/' && acceptedTags.some((tag) => (content.data.tags || []).includes(tag));

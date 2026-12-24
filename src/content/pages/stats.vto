@@ -80,7 +80,7 @@
 		}
 		const svgAlt =
 			(typeof alt === 'function' ? alt({ minDate: firstItemDate, maxDate: lastItemDate, minMonthYear: getMonthAndYear(firstItemDate), maxMonthYear: getMonthAndYear(lastItemDate), maxMetric }) : alt)
-			|| `A line graph showing the numbers of values for every month since {{ getMonthAndYear(firstItemDate) }} up till now, with a maximum of {{ maxMetric |> toRound }}.`
+			|| `A line graph showing the number of values for every month since {{ getMonthAndYear(firstItemDate) }} up till now, with a maximum of {{ maxMetric |> toRound }}.`
 	}}
 	<side-scroller class="linechart-wrapper">
 		<div class="linechart-inner">
@@ -178,6 +178,10 @@
 			<dt><a href="/fonts/">Fonts</a></dt>
 			<dd class="h3">{{ collections._fonts.length |> formatNumber }}</dd>
 		</div>
+		<div class="dl-tile">
+			<dt><a href="/reviews/">Reviews</a></dt>
+			<dd class="h3">{{ collections._reviews.length |> formatNumber }}</dd>
+		</div>
 	</dl>
 </div>
 
@@ -272,7 +276,7 @@
 				{{ buildSparklineFromData({
 					data: postsByDate.slice().reverse(), // Posts are usually sorted in ascending order
 					showYearBar: true,
-					alt: ({ minMonthYear, maxMetric }) => `A line graph showing the numbers of blog posts for every month since ${minMonthYear} up till now, with a maximum of ${maxMetric} posts in any given month. The values vary wildly with no visible pattern, with a good handful of months even reaching zero.`
+					alt: ({ minMonthYear, maxMetric }) => `A line graph showing the number of blog posts for every month since ${minMonthYear} up till now, with a maximum of ${maxMetric} posts in any given month. The values vary wildly with no visible pattern, with a good handful of months even reaching zero.`
 					})
 				}}
 			</dd>

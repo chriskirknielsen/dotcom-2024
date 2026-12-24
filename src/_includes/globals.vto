@@ -1,3 +1,6 @@
+{{# Enable filters to be usable in Vento's >-prefixed JS blocks #}}
+{{ export function slugifier(str) }}{{- str |> slugify -}}{{ /export }}
+
 {{# Gaming Platform Icon #}}
 {{ export function getPlatformIcon(platformName, baseSize = 16) }}
 	{{ set platformSlug = platformName |> slugify }}
@@ -22,33 +25,94 @@
 {{ /export }}
 
 {{# Reviews #}}
-{{ export async function getStarRating(rating) }}
+{{> let starRatingCache = null; /* We don't need to grab the same string every time */ }}
+{{ export async function getStarRating(rating, uniqueId = false) }}
     {{ set starSize = 24 }}
-    {{ set starIcon }}{{ injectsvg 'star', { class: 'inline-icon linecap-auto', width: starSize, height: starSize } }}{{ /set }}
-    {{ set starIconInnerStart = starIcon.indexOf('>') + 1 }}{{# First closing of > for <svg> #}}
-    {{ set starIconInnerEnd = starIcon.indexOf('</svg>') }}
+    {{ if !starRatingCache }}
+        {{ set starIcon }}{{ injectsvg 'star', { class: 'inline-icon linecap-auto', width: starSize, height: starSize } }}{{ /set }}
+        {{# First closing of > for <svg>, cheaper than running this as a Cheerio instance, and probably not much less precise than a RegExp #}}
+        {{ set starIconInnerStart = starIcon.indexOf('>') + 1 }}
+        {{ set starIconInnerEnd = starIcon.indexOf('</svg>') }}
+        {{ set svgSymbolAttrs = starIcon.slice(0, starIconInnerStart).match(/(fill|stroke(?:-width|linecap|linejoin)?)="([^"]+)"/ig) }}
+        {{ set svgSymbolContent = starIcon.slice(0, starIconInnerEnd).slice(starIconInnerStart) }}
+        {{> starRatingCache = { svgSymbolContent, svgSymbolAttrs } }}
+    {{ /if }}
+    {{ set idSuffix = uniqueId ? (`-${typeof uniqueId === true ? crypto.randomUUID() : String(uniqueId)}`) : ''}}
     <svg
         xmlns="http://www.w3.org/2000/svg"
         width="{{ starSize * 5 }}"
         height="{{ starSize }}"
         viewBox="0 0 {{ starSize * 5 }} {{ starSize }}"
-        id="svg-star-rating-template"
+        id="svg-star-rating-template{{ idSuffix }}"
         class="inline-icon inline-icon--center linecap-auto"
     >
         <title data-rating-target="title">{{ rating }} out of 5</title>
         <defs>
-            <pattern id="star-pattern-stroke" x="0" y="0" width="20%" height="100%" fill="none" stroke="currentColor">
-                {{ starIcon.slice(0, starIconInnerEnd).slice(starIconInnerStart) }}
+            <pattern id="star-pattern-stroke{{ idSuffix }}" x="0" y="0" width="20%" height="100%" {{ starRatingCache.svgSymbolAttrs ? starRatingCache.svgSymbolAttrs.join(' ') : '' }}>
+                {{ starRatingCache.svgSymbolContent }}
             </pattern>
-            <pattern id="star-pattern-fill" x="0" y="0" width="20%" height="100%" fill="currentColor" patternUnits="userSpaceOnUse">
-                {{ starIcon.slice(0, starIconInnerEnd).slice(starIconInnerStart) }}
+            <pattern id="star-pattern-fill{{ idSuffix }}" x="0" y="0" width="20%" height="100%" fill="currentColor" patternUnits="userSpaceOnUse">
+                {{ starRatingCache.svgSymbolContent }}
             </pattern>
         </defs>
-        <rect fill="url(#star-pattern-stroke)" width="{{ starSize * 5 }}" height="{{ starSize }}" />
-        <rect fill="url(#star-pattern-fill)" width="{{ rating * starSize }}" height="{{ starSize }}" data-rating-target="fill" />
+        <rect fill="url(#star-pattern-stroke{{ idSuffix }})" width="{{ starSize * 5 }}" height="{{ starSize }}" />
+        <rect fill="url(#star-pattern-fill{{ idSuffix }})" width="{{ rating * starSize }}" height="{{ starSize }}" data-rating-target="fill" />
     </svg>
 {{ /export }}
 
 {{ export starRatingTemplate }}
     {{ await getStarRating(0) }}
+{{ /export }}
+
+{{ export async function getReviewGrid(reviews, options = {}) }}
+{{ set hideMediaType = options.hideMediaType || false }}
+{{ set sectionIcons = options.sectionIcons || {} }}
+<div class="inline-size-container">
+    <ul class="reviews-grid">
+    {{ for i, review of reviews }}
+        <li class="reviews-grid-item">
+            <a href="{{ review.url }}" class="reviews-grid-link">
+                <img
+                    src="{{ review.data.cover |> toCloudinary(`c_fill,w_240/q_auto:eco`) }}"
+                    alt="{{ review.data.title }}" width="{{ review.data.coverSize.w }}"
+                    height="{{ review.data.coverSize.h }}"
+                    class="reviews-grid-cover"
+                    {{ if i > 0 }}loading="lazy"{{ /if -}}
+                >
+                <div class="reviews-grid-meta">
+                    {{ if !hideMediaType && sectionIcons[review.data.mediaType] }}
+                    <span class="reviews-grid-type">
+                        {{ svg sectionIcons[review.data.mediaType], { class: 'inline-icon linecap-auto inline-icon--center' } }}
+                    </span>
+                    {{ /if }}
+                    <span class="reviews-grid-rating">
+                        {{# {{ review.data.rating }}{{ svg 'star', { class: 'inline-icon linecap-auto inline-icon--center' } }} #}}
+                        {{ await getStarRating(review.data.rating, `revg${i}`) }}
+                    </span>
+                </div>
+            </a>
+        </li>
+    {{ /for }}
+    </ul>
+</div>
+{{ /export }}
+
+{{ export async function getReviewList(reviews, options = {}) }}
+{{ set hideMediaType = options.hideMediaType || false }}
+{{ set sectionIcons = options.sectionIcons || {} }}
+<ul class="reviews-list">
+{{ for i, review of reviews }}
+    <li class="reviews-list-item">
+        <span class="reviews-list-label">
+            <a href="{{ review.url }}" class="link-label-anchor">
+                {{ if sectionIcons[review.data.mediaType] }}{{ svg sectionIcons[review.data.mediaType], { title: review.data.mediaLabel, class: 'inline-icon linecap-auto inline-icon--center' } }}{{ /if }}
+                <span class="link-label-text">{{ review.data.title }}</span>
+            </a>
+            <span class="fontStyle-italic fontSize-smaller">({{ if review.data.mediaType === 'shows' }}S{{ review.data.season }}, {{ /if }}{{ review.data.release }})</span>
+        </span>
+        {{ review.date |> timeTag({ format: 'machine', regular: true, className: 'reviews-list-date color-accent fontSize-smaller' }) }}
+        <span class="reviews-list-rating">{{ await getStarRating(review.data.rating, `revl${i}`) }}</span>
+    </li>
+{{ /for }}
+</ul>
 {{ /export }}

@@ -1,0 +1,138 @@
+/* Sick-ass grid */
+.reviews-grid {
+	display: grid;
+	grid-template-rows: 1fr 1fr;
+	grid-template-columns: repeat(var(--grid-col, 2), 1fr);
+	/* grid-auto-rows: 1fr; */
+	gap: var(--size-xs);
+
+	list-style-type: '';
+}
+
+.reviews-grid-item {
+	display: grid;
+
+	&:first-child {
+		--review-scale: 1.01;
+
+		grid-row: 1 / span 2;
+		grid-column: 1 / span 2;
+
+		& .reviews-grid-meta {
+			padding: var(--size-s);
+
+			font-size: var(--typeScale-n1);
+		}
+	}
+
+	&:not(:first-child) {
+		aspect-ratio: 2/3;
+	}
+}
+
+.reviews-grid-link {
+	display: grid;
+	grid-template-columns: 1fr;
+	grid-template-rows: 1fr auto;
+	grid-area: 1 / 1 / -1 / -1;
+	overflow: hidden;
+
+	text-decoration: none;
+	box-shadow: var(--_shadow);
+
+	&:is(:hover, :focus-visible) {
+		box-shadow: var(--_shadow-active);
+
+		transform: scale(var(--review-scale, 1.02));
+	}
+
+	@media (--accept-motion) {
+		transition: var(--anim-medium) var(--easing-out);
+		transition-property: box-shadow, transform;
+		will-change: transform;
+	}
+}
+
+.reviews-grid-cover {
+	grid-area: 1 / 1 / -1 / -1;
+	block-size: 100%;
+	inline-size: 100%;
+	object-fit: cover;
+}
+
+.reviews-grid-meta {
+	grid-area: 2 / 1 / -1 / -1;
+	display: flex;
+	gap: var(--size-s);
+	padding: var(--size-xs);
+
+	font-size: var(--typeScale-n1);
+	background: linear-gradient(to top, var(--color-surface), transparent) color-mix(in hsl, var(--color-surface) 70%, transparent);
+
+	backdrop-filter: blur(4px) grayscale(50%);
+}
+
+.reviews-grid-type,
+.reviews-grid-rating {
+	display: flex;
+	gap: var(--size-2xs);
+	align-items: center;
+}
+
+.reviews-grid-rating {
+	margin-inline-start: auto;
+}
+
+@container (inline-size > 24rem) {
+	.reviews-grid {
+		--grid-col: 4;
+	}
+
+	.reviews-grid-cover {
+		/* Don't participate in the cell sizing but take up all the resulting space */
+		block-size: 0;
+		min-block-size: 100%;
+		inline-size: 0;
+		min-inline-size: 100%;
+	}
+}
+
+@container (inline-size > 42rem) {
+	.reviews-grid {
+		--grid-col: 6;
+	}
+}
+
+/* Basic list */
+.reviews-list {
+	display: grid;
+	gap: max(8px, var(--size-s));
+	list-style-type: '';
+}
+
+.reviews-list-item {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--size-xs);
+	align-items: center;
+}
+
+.reviews-list-label {
+	flex: 1 0 auto;
+}
+
+.reviews-list-date {
+	font-variant-numeric: tabular-nums;
+}
+
+/* Single page styling */
+.review-item-cover {
+	min-inline-size: min(100%, 12rem);
+	inline-size: 100%;
+	max-inline-size: 20rem;
+	margin-inline: auto;
+}
+/* 
+.review-item-link {
+	display: block;
+} */

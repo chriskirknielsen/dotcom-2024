@@ -1,0 +1,79 @@
+{{ import { getPlatformIcon, getReviewList, getStarRating } from "../globals.vto" }}
+
+{{ set dateInfo }}
+	{{ date |> timeTag({ lang: lang }) }}
+{{ /set }}
+
+{{ if mediaType === 'books' }}
+	{{ set metaInfo = { 'Author': author } }}
+{{ else if mediaType === 'shows' }}
+	{{ set metaInfo = { [season.includes('–') ? 'Seasons' : 'Season']: season } }}
+{{ else if mediaType === 'movies' }}
+	{{ set metaInfo = { 'Director': director } }}
+{{ else if mediaType === 'music' }}
+	{{ set metaInfo = { 'Artist': artist } }}
+{{ else if mediaType === 'games' }}
+	{{ set metaInfo = { 'Developer': developer, 'Platform': getPlatformIcon(platform)} }}
+{{ /if }}
+
+{{> metaInfo[mediaType === 'shows' ? 'Aired' : 'Release'] = release }}
+{{ if genre }}
+	{{> metaInfo['Genre'] = (Array.isArray(genre) ? genre : genre.split(', ')).sort().join(', ') }}
+{{ /if }}
+{{ if rating }}
+	{{ set starString = await getStarRating(rating) }}
+	{{> metaInfo['My rating'] = starString }}
+{{ /if }}
+
+{{ set pageHero }}
+	{{ component 'hero', {
+		pageContext: page,
+		heroSup: dateInfo,
+		heroTitle: title,
+		heroSub: subtitle ? `<span class="fontStyle-italic">${subtitle}</span>` : '',
+		heroCta: [
+			{ url: '/reviews/', label: 'Back to Reviews', icon: 'arrow-left', iconBefore: true },
+			{ url: `/reviews/${mediaType}/`, label: `${mediaLabel} Reviews` },
+		],
+	} }}
+{{ /set }}
+
+{{- layout 'layouts/page.vto' { pageHero, pageFooter } }}
+	<h2>{{ mediaLabel }} Information</h2>
+	{{ if cover }}
+	<div class="two-up" data-upsize="end" style="--two-up-upsize-factor: 3;">
+		<div class="review-item-cover">
+			{{ if link }}<a href="{{ link }}" aria-label="More about this {{ mediaLabel |> toLowerCase }}">{{ /if }}
+			<hyper-card class="display-block"><img src="{{ cover |> toCloudinary(`c_fill,w_320/q_auto:eco`) }}" alt="" width="{{ coverSize.w }}" height="{{ coverSize.h }}"></hyper-card>
+			{{ if link }}</a>{{ /if }}
+		</div>
+		{{ /if }}
+		<dl>
+		{{ for term, descr of metaInfo }}
+			{{ if term.startsWith('_') === false && String(descr).length > 0 }}
+			<dt>{{ term }}</dt>
+			<dd>{{ descr }}</dd>
+			{{ /if }}
+		{{ /for }}
+		</dl>
+		{{ if cover }}
+	</div>
+	{{ /if }}
+	
+	<hr class="hero-like">
+
+	<h2>Thoughts</h2>
+
+	{{ content }}
+
+	{{ set relatedReviews = continuity ? collections['_reviews'].filter(r => r.data.continuity === continuity && r.data.date !== date) : [] }}
+	{{ if relatedReviews.length > 0 }}
+		<hr>
+		
+		<h2>Related Reviews</h2>
+
+		{{ await getReviewList(relatedReviews) }}
+	{{ /if }}
+	
+	{{ js 'foot-hypercard' }}{{ include 'assets/js/components/hypercard.js' }}{{ /js }}
+{{ /layout }}

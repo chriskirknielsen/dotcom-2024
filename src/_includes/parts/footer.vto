@@ -19,12 +19,8 @@
 			{{ for footerNav of nav.footerGroups }}
 				<ul class="inline-list">
 					{{ for navItem of footerNav -}}
-						{{> let navHref = navItem.path;
-							if (navItem.isRepoFileLink) {
-								navHref = `${metadata.repo}/blob/main/${page.inputPath}`;
-							}
-						}}<li><a
-							href="{{ navHref }}"
+						<li><a
+							href="{{ navItem.path }}"
 							{{ navItem.path |> getIsCurrentPage(page) }}
 						>{{ navItem.label }}</a></li>
 					{{ /for -}}

@@ -1,0 +1,55 @@
+---js
+{
+	reviewSections: {
+		all: { plural: 'All Reviews', singular: 'all', summary: 'Some quick thoughts on pieces of media I have read/watched/heard/played.' },
+		books: { icon: 'book', plural: 'Books', singular: 'Book', summary: 'I sure read slowly!' },
+		shows: { icon: 'television', plural: 'Shows', singular: 'Show', summary: 'One more episode…' },
+		movies: { icon: 'film', plural: 'Movies', singular: 'Movie', summary: 'No time for IMAX.' },
+		music: { icon: 'disc', plural: 'Music', singular: 'Music', summary: 'No-skip records, hopefully.' },
+		games: { icon: 'controller', plural: 'Games', singular: 'Game', summary: 'Vast worlds and challenges.' },
+	},
+	eleventyImport: {
+		collections: ['_reviews']
+	},
+	pagination: {
+		data: 'reviewSections',
+		size: 1,
+		alias: 'reviewSectionKey',
+		addAllPagesToCollections: true,
+	},
+	tags: ['_og'],
+	eleventyComputed: {
+		permalink: (data) => data.reviewSectionKey === 'all' ? '/reviews/' : `/reviews/${data.reviewSectionKey}/`,
+		title: (data) => data.reviewSectionKey === 'all' ? 'Reviews' : `${data.reviewSections[data.reviewSectionKey].singular} Reviews`,
+		summary: (data) => data.reviewSections[data.reviewSectionKey].summary,
+		heroCta: (data) => Object.entries(data.reviewSections).map(e => ({ url: e[0] === 'all' ? '/reviews/' : `/reviews/${e[0]}/`, label: e[1].plural, iconBefore: true, icon: e[1].icon || null })),
+	}
+}
+---
+
+{{ import { getReviewList, getReviewGrid } from "../../_includes/globals.vto" }}
+
+{{ set collectionSubItems = collections['_reviews'] }}
+{{ set isFilteredReviewCollection = reviewSectionKey !== 'all' }}
+{{ if isFilteredReviewCollection }}
+	{{ set collectionSubItems = collectionSubItems.filter(r => r.data.mediaType === reviewSectionKey) }}
+{{ /if }}
+{{ set sortedReviews = collectionSubItems.slice().reverse() }}
+{{ set latest = sortedReviews.slice(0, 9) }}
+{{ set older = sortedReviews.slice(9) }}
+{{ set sectionIcons = Object.fromEntries(Object.entries(reviewSections).map(s => [s[0], s[1].icon || 'star'])) }}
+
+<h2>Latest</h2>
+{{ await getReviewGrid(latest, { hideMediaType: isFilteredReviewCollection, sectionIcons: sectionIcons }) }}
+
+{{ if older.length > 0 }}
+<h2>Previous</h2>
+{{ await getReviewList(older, { hideMediaType: isFilteredReviewCollection, sectionIcons: sectionIcons }) }}
+{{ /if }}
+
+<hr>
+
+<p class="fontStyle-italic textAlign-center fontSize-smaller">
+Inspired by <a href="https://www.coryd.dev/">Cory Dransfeldt</a>.
+All cover images belong to their respective owners.
+</p>

@@ -18,10 +18,14 @@
 		'Dreamcast': 'Dreamcast',
 		'PC': 'Computer',
 	},
+	eleventyImport: {
+		collections: ['_reviews'],
+	},
 }
 ---
 
-{{ import { starRatingTemplate } from "../../_includes/globals.vto" }}
+{{ import { slugifier, starRatingTemplate } from "../../_includes/globals.vto" }}
+{{> const gameReviews = collections['_reviews'].filter(r => r.data.mediaType === 'games'); }}
 
 {{ echo |> markdown }}
 	Drawing _a little_ inspiration from [Robb Knight’s list](https://rknight.me/collections/games/), here’s my mostly accurate collection of video games (many of which are collecting something of their own: dust!). Games for more recent consoles are mostly digital copies, as I just do not have space for physical copies.
@@ -99,6 +103,23 @@
 					// Keep numbers (Arabic or Roman) before colons "grouped" with the preceding text to prevent orphaned numbers
 					//? e.g. "Foo Bar 3: Quxbuz" should line-break after ":", not before "3"
 					game.title = game.title.replace(/(.*[A-Za-z]+) ((?:X?(?:I{1,3}|IV|V|VI{0,3}|IX|X))|[1-9]+): (.+)/, `$1 $2: $3`);
+
+					if (game._reviewUrl) {
+						// If a review URL is hardcoded, use that and try to set its rating to match
+						const matchingReview = gameReviews.find(r => r.url === game._reviewUrl);
+
+						if (matchingReview) {
+							game.rating = matchingReview.data.rating;
+						}
+					} else {
+						// Else, try to find the right review, and assign both its URL and rating
+						const matchingReview = gameReviews.find(r => r.data.platform === platform && slugifier(r.data.title) === slugifier(game.title));
+
+						if (matchingReview) {
+							game._reviewUrl = matchingReview.url;
+							game.rating = matchingReview.data.rating;
+						}
+					}
 				}}
 				<li
 					class="gaming-box-wrap"
@@ -416,6 +437,7 @@
 				</dt>
 				<dd data-slot-show="rating" data-slot-computed="rating">
 					{{ await starRatingTemplate }}
+					{{ component 'cta', { url: '/', label: `Read my review`, icon: 'arrow-right', ctaAttr: 'data-review-link hidden' } }}
 				</dd>
 
 				<dt data-slot-show="subItems" class="grouper grouper--icon-text-pair">

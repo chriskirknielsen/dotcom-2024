@@ -11,6 +11,8 @@ function getTypeLabel(type) {
 			return 'Design';
 		case '_projects':
 			return 'Project';
+		case '_reviews':
+			return 'Review';
 		case '_pages':
 			return 'Page';
 		case '_posts':
@@ -132,7 +134,7 @@ class InstantSearch extends HTMLElement {
 						anchorEl.setAttribute('hreflang', page.lang);
 						anchorEl.innerHTML = page.title;
 
-						if (['_posts', '_designs'].includes(type)) {
+						if (['_posts', '_reviews', '_designs'].includes(type)) {
 							dateEl.setAttribute('datetime', dateInIso);
 							dateEl.innerText = dateInIso;
 						} else {

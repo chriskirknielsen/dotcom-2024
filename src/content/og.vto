@@ -6,26 +6,23 @@
 	eleventyImport: {
 		collections: ['_og']
 	},
-	eleventyComputed: {
-		sizeFactor: function() {
-			return this.sizeFactor;
-		}
-	}
 }
 ---
 {{#- Shout out to https://my.stuffandthings.lol/blog/2025-08-23/og-images-using-11ty-screenshot-service.html -#}}
 {{#- And then simplified via https://www.zachleat.com/web/open-graph-easy-build/ -#}}
 {{#- Grab all the "server-side" data we need to pull into the page -#}}
+{{- function sizeFactorer(str) }}{{ str |> sizeFactor }}{{ /function -}}
 {{- set defaultImageUrl = [assets.images, 'profile.jpg'] |> toPath -}}
-{{- set pageObjectKeys = [ 'url', 'ogBg', 'ogTitle', 'ogSummary', 'title', 'tags', 'scale', 'thumbnail', 'customMetaImage', 'slug'] -}}
+{{- set pageObjectKeys = [ 'url', 'ogBg', 'ogTitle', 'ogSummary', 'ogExtraText', 'title', 'tags', 'scale', 'thumbnail', 'customMetaImage', 'slug'] -}}
 {{- set allPages = collections._og.map(p => [
 	p.url,
 	p.data.ogBackground ? p.data.ogBackground.replace(/^\.\//, p.url) : '',
 	p.data.ogImageTitle || '',
 	p.data.ogImageSummary || '',
+	p.data.ogImageExtraText || '',
 	p.data.title,
 	(p.data.tags || []).filter((t) =>  t.startsWith('_') === false),
-	sizeFactor(p.data.ogImageTitle || p.data.title),
+	parseFloat(sizeFactorer(p.data.ogImageTitle || p.data.title)),
 	p.data?.thumbnail || '',
 	p.data?.customMetaImage || '',
 	p.data?.design?.slug || '',
@@ -265,6 +262,7 @@
 				function render(context) {
 					const permalink = context.url;
 					const title = context.ogTitle || context.title;
+					const extraText = context.ogExtraText;
 					
 					// Set up body class modifier
 					document.body.classList.toggle('isHome', permalink === '/');
@@ -273,6 +271,7 @@
 					document.body.classList.toggle('isFontsPage', permalink === '/fonts/');
 					document.body.classList.toggle('isDesignPage', permalink.startsWith('/designs/') && permalink !== '/designs/');
 					document.body.classList.toggle('isPostPage', permalink.startsWith('/blog/') && permalink !== '/blog/');
+					document.body.classList.toggle('isReviewPage', permalink.startsWith('/reviews/') && permalink !== '/reviews/');
 
 					// Adjust the logo at the top
 					let logoOverlay = '';
@@ -285,8 +284,9 @@
 					document.body.style.setProperty('--scale', context.scale || 1);
 
 					// Add the summary and/or tags
+					const extraTextOrTags = context.ogExtraText || (Array.isArray(context.tags) && context.tags.length > 0 ? context.tags.map(t => `#${t}`).join(', ') : '');
 					document.querySelector('[data-slot="summary"]').textContent = context.ogSummary || '';
-					document.querySelector('[data-slot="tags"]').textContent = Array.isArray(context.tags) && context.tags.length > 0 ? context.tags.map(t => `#${t}`).join(', ') : '';
+					document.querySelector('[data-slot="tags"]').textContent = extraTextOrTags;
 
 					// Insert image override
 					if (context.ogBg) {
@@ -336,7 +336,7 @@
 			</div>
 
 			<div class="strip" data-slot="strip"></div>
-			
+
 			<h1 class="title" data-slot="title">{{ allPages.find(p => p[0] === '/')[pageObjectKeys.indexOf('ogTitle')] }}</h1>
 
 			<p class="summary" data-slot="summary">{{ allPages.find(p => p[0] === '/')[pageObjectKeys.indexOf('ogSummary')] }}</p>

@@ -275,6 +275,38 @@ export default async function (eleventyConfig) {
 	eleventyConfig.addFilter('htmlToAbsoluteUrls', convertHtmlToAbsoluteUrls);
 	eleventyConfig.addFilter('getNewestCollectionItemDate', getNewestCollectionItemDate);
 
+	//* Pre-processing
+	eleventyConfig.addPreprocessor('reviewSpoilers', 'md', (data, content) => {
+		// Only process reviews
+		if (Array.isArray(data.tags) === false || data.tags.includes('_reviews') === false) {
+			return;
+		}
+
+		// Skip reviews without spoilers
+		if (content.includes('# Spoilers') === false) {
+			return;
+		}
+
+		// Find all spoiler blocks in the post (title+double bar fenced, such that `## Spoilers (comment here)\n||My spoilery text, with potential line breaks||`)
+		const spoilerBlocks = Array.from(content.matchAll(/(?:\#{1,}) ?(Spoilers(?:.*))(?:\r|\n|\r\n)(?:\|\|)((?:[^#]|\r|\n|\r\n)+)(?:\|\|)/gi));
+
+		// Replace each original match (index 0) with an expander block labelled with the heading (index 1), and the secret contents (index 2)
+		spoilerBlocks.forEach((b) => {
+			//? The splicing-in of (reversed) blocks was actually ~20% slower than a plain .replace(),
+			//? but with just 3 runs on 3 reviews, the data pool is not very representative, so I am leaving this
+			//? to revisit in the future (just remember to reverse the array so the indices remain accurate!)
+			// const blockLength = b[0].length;
+			// const blockIndex = b.index;
+			// const contentBefore = content.slice(0,blockIndex);
+			// const contentAfter =  content.slice(blockIndex + blockLength);
+			// const contentWithReplaced = `${contentBefore}\n{{ expander "${b[1].replaceAll('"', '\"')}" }}${b[2]}{{ /expander }}\n${contentAfter}`;
+			// content = contentWithReplaced
+			content = content.replace(b[0], `{{ expander "${b[1].replaceAll('"', '\"')}" }}\n${b[2]}\n{{ /expander }}`);
+		});
+
+		return content;
+	});
+
 	//* Post-processing
 	eleventyConfig.addPlugin(pageAssetsPlugin, {
 		mode: 'directory',

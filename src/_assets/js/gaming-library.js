@@ -78,6 +78,12 @@ function loadAndPopulateGameDetailDialog(target, navAnimSign = 0) {
 		const fillEl = starRef.querySelector('[data-rating-target="fill"]');
 		titleEl.textContent = ratingTitle;
 		fillEl.setAttribute('width', parseFloat(fillEl.getAttribute('height') * gameData.rating));
+
+		const reviewEl = clone.querySelector('[data-review-link]');
+		if (reviewEl) {
+			reviewEl.hidden = !gameData._reviewUrl;
+			reviewEl.setAttribute('href', gameData._reviewUrl || '/reviews/');
+		}
 	}
 
 	if (gameData.completed === null) {
