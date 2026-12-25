@@ -260,18 +260,12 @@
 ---
 
 {{ import { getPlatformIcon } from "../../_includes/globals.vto" }}
-{{ set goatIndicator }}
-<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" class="inline-icon inline-icon--center | goat-indicator-instance">
-	<title>(greatest of all time)</title>
-	<use xlink:href="#goat-indicator"></use>
-</svg>
-{{ /set }}
 
 <p>
 	Inspired by <a href="https://localghost.dev/games/">Sophie Koonin</a>, <a href="https://alistairshepherd.uk/games/">Alistair Shepherd</a>, and <a href="https://tylersticka.com/journal/favorite-games/">Tyler Sticka</a>, here are some of my favourite games. (see also <a href="https://rknight.me/blog/my-favourite-games/">Robb Knight’s</a>) The only reason I am anywhere near good enough with design and development is because I made a fan-site about video games back in the day, so this feels like a necessary page. If some of these resonate with you and you want to chat about it, <a href="{{ metadata.author.mastodon }}">let me know on Mastodon</a>! (I have listed all the games in {{ component 'cta', { label: "my library", url: "/games/library/" } }} here if that’s of interest)
 	<br>
 	<span class="fontStyle-italic fontSize-smaller">
-		{{ goatIndicator }}
+		{{ svg 'star', { class: 'inline-icon inline-icon--center', style: '--svg-icon-fill-override: currentColor;' } }}&thinsp;
 		indicates a game I consider to be one of the greatest of all time.
 	</span>
 </p>
@@ -293,37 +287,9 @@
 			praise: g.goat,
 		})),
 		praiseLabel: 'Greatest of all time',
-		praiseIcon: goatIndicator,
 		w: 600,
 		h: 800,
 		detailPrefix: detailPrefix || '',
 		laziness: Object.keys(categories).at(0) === category ? 'auto' : 'all',
 	} }}
 {{ /for }}
-
-<svg xmlns="http://www.w3.org/2000/svg" class="visually-hidden" width="0" height="0">
-	<defs>
-		{{ if !metadata.nakedCss }}
-		<style>
-		@media (prefers-reduced-motion: reduce) {
-			#goat-indicator-outline { display: none; }
-		}
-		#goat-indicator,
-		.goat-indicator-instance {
-			overflow: visible;
-		}
-		#goat-indicator-outline {
-			transform-origin: 50% 50%;
-			animation: --goatPulse 3s ease-out infinite;
-		}
-		@keyframes --goatPulse {
-			50%, 100% { transform: scale(1.75); opacity: 0; }
-		}
-		</style>
-		{{ /if }}
-		<symbol id="goat-indicator" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-			<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" id="goat-indicator-outline" fill="transparent" />
-			<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
-		</symbol>
-	</defs>
-</svg>

@@ -73,7 +73,7 @@ export default function (eleventyConfig, options = {}) {
 
 	/** Manipulate the DOM for an SVG element. */
 	function processSvg(content, svgOptions, name = null) {
-		const key = name ? name + '_' + quickHash(JSON.stringify(svgOptions)) : null;
+		const key = name ? `${name}_${quickHash(JSON.stringify(svgOptions))}` : null;
 		if (key && cheerioCache.hasOwnProperty(key)) {
 			return cheerioCache[key];
 		}
@@ -89,6 +89,10 @@ export default function (eleventyConfig, options = {}) {
 
 			if (svgOptions.class) {
 				svg.addClass(svgOptions.class);
+			}
+
+			if (svgOptions.style) {
+				svg.attr('style', svgOptions.style);
 			}
 
 			if (svgOptions.title) {

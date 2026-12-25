@@ -96,7 +96,7 @@
 
 	font-size: 0.75em;
 	line-height: 1;
-	color: maroon;
+	color: maroon; /* Looks good on gold */
 	text-shadow:
 		0 0 1px #0008,
 		0 0 3px #0004,

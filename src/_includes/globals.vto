@@ -16,7 +16,6 @@
 			return { ...item, detail: `${getPlatformIcon(item.platform)} ${item.detail}` }
 		}),
 		praiseLabel: 'Highly Recommended',
-		praiseIcon: '👍',
 		w,
 		h,
 		detailPrefix: detailPrefix || '',
@@ -51,7 +50,7 @@
             <pattern id="star-pattern-stroke{{ idSuffix }}" x="0" y="0" width="20%" height="100%" {{ starRatingCache.svgSymbolAttrs ? starRatingCache.svgSymbolAttrs.join(' ') : '' }}>
                 {{ starRatingCache.svgSymbolContent }}
             </pattern>
-            <pattern id="star-pattern-fill{{ idSuffix }}" x="0" y="0" width="20%" height="100%" fill="currentColor" patternUnits="userSpaceOnUse">
+            <pattern id="star-pattern-fill{{ idSuffix }}" x="0" y="0" width="20%" height="100%" fill="currentColor" patternUnits="userSpaceOnUse" style="--svg-icon-fill-override: currentColor;">
                 {{ starRatingCache.svgSymbolContent }}
             </pattern>
         </defs>
@@ -86,7 +85,6 @@
                     </span>
                     {{ /if }}
                     <span class="reviews-grid-rating">
-                        {{# {{ review.data.rating }}{{ svg 'star', { class: 'inline-icon linecap-auto inline-icon--center' } }} #}}
                         {{ await getStarRating(review.data.rating, `revg${i}`) }}
                     </span>
                 </div>

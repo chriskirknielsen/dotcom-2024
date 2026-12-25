@@ -51,3 +51,8 @@
 		padding-inline: 0.25em; /* Wide logos */
 	}
 }
+
+/* Override for a re-used symbol */
+symbol[id^='svg__'] {
+	fill: var(--svg-icon-fill-override, transparent);
+}
