@@ -1,7 +1,6 @@
 ---js
 {
 	title: 'Concerts',
-	summary: 'I haven’t been to a lot of gigs, but I still think it’s worth sharing!',
 	ogImageSummary: 'Live music archiving efforts',
 	permalink: '/music/concerts/',
 	section: 'music',
@@ -266,6 +265,9 @@
 			},
 		},
 	],
+	eleventyComputed: {
+		summary: (data) => `I’ve only been to ${data.events.length} gigs, but I still think it’s worth sharing!`
+	}
 }
 ---
 
@@ -273,7 +275,7 @@
 	<h2 class="legendary-label | h3" id="concerts-stub-customisation">Content customisation</h2>
 	<div class="legendary-content | flow | fontSize-smaller" data-flow-space="s">
 		<p>
-			I collected my ticket stubs, before they went all-digital, but time was not kind to every one of them.
+			I collected my ticket stubs, before they went all-digital, but time was not kind to every one of them (I overlaid text when needed).
 			You can see the scanned version instead of plaintext with the toggle below.
 		</p>
 
