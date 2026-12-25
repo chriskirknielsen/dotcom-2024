@@ -119,9 +119,10 @@
 	display: flex;
 	flex-direction: var(--box-front-branding-position, column);
 	inline-size: auto;
-	max-width: unset;
+	max-inline-size: unset;
 	block-size: calc(100% + 2 * var(--box-border-size-block) + var(--box-cover-padding-block-start, 0px));
 	aspect-ratio: var(--box-width) / var(--box-height);
+	overflow: clip;
 
 	border-block-style: solid;
 	border-block-width: var(--box-border-size-block);
@@ -193,10 +194,9 @@
 
 .gaming-front-art {
 	inline-size: 100%;
-	max-width: unset;
+	max-inline-size: unset;
 	block-size: 100%;
 	padding: var(--box-cover-padding, 0);
-	/* object-fit: cover; */
 }
 
 .gaming-spine-paper {
