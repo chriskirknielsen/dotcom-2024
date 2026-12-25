@@ -113,14 +113,29 @@
 		inset: 0;
 		z-index: -1;
 
-		background: linear-gradient(170deg, #fff6d7, #fce29e, #d7b84a) no-repeat center / 99%; /* Sub-pixel fix */
+		background: linear-gradient(170deg, #fff6d7, #fce29e, #d7b84a);
 
-		mask:
-			linear-gradient(135deg, tan 49.9%, transparent 50%) no-repeat 100% 100% / 50% 50%,
-			linear-gradient(225deg, tan 49.9%, transparent 50%) no-repeat 0% 100% / 50% 50%,
-			linear-gradient(315deg, tan 49.9%, transparent 50%) no-repeat 0% 0% / 50% 50%,
-			linear-gradient(45deg, tan 49.9%, transparent 50%) no-repeat 100% 0% / 50% 50%,
-			conic-gradient(tan 0 0) no-repeat center / 66.7% 66.7%;
+		clip-path: polygon(
+			16% 16%,
+			34% 16%,
+			50% 0%,
+			66% 16%,
+
+			84% 16%,
+			84% 35%,
+			100% 50%,
+			84% 66%,
+
+			84% 84%,
+			66% 84%,
+			50% 100%,
+			34% 84%,
+
+			16% 84%,
+			16% 66%,
+			0% 50%,
+			16% 34%
+		);
 	}
 }
 
