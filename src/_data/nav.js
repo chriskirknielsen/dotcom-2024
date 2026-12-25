@@ -38,7 +38,8 @@ export default {
 		[
 			{ path: '/reviews/', label: 'Reviews' },
 			{ path: '/games/library/', label: 'Gaming Library' },
-			{ path: '/archives/', label: 'Site Archives' },
+			{ path: '/music/concerts/', label: 'Stubs' },
+			{ path: '/archives/', label: 'Archives' },
 		],
 		[{ ...rss, label: 'RSS' }, ...socialFromEntry],
 		[{ path: '/contact/', label: 'Contact' }],
