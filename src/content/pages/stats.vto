@@ -187,7 +187,7 @@
 
 <h2>✍️ Blogging</h2>
 {{>
-	const mathClamp = (min,num,max) => Math.min(max, Math.max(min, num));
+	const mathClamp = (min, num, max) => Math.min(max, Math.max(min, num));
 	const mathExpo = (num) => parseInt(num.toExponential().split('e').pop().replace('-', ''), 10);
 	const posts = collections._posts;
 	const postsByDate = posts.map(p => p.date);
@@ -220,12 +220,13 @@
 	}, {});
 	const maxPostInYear = Math.max.apply(null, Object.values(postsByYear));
 	const yearsList = Object.keys(postsByYear).sort();
-	const wordsByPost = posts.map(p => p.rawInput.replace(/```.+```/gs, '').split(' ')); // Try to remove code blocks, probably misses a bit, but who'’'s counting anyways?
+	const wordsByPost = posts.map(p => p.rawInput.replace(/```.+```/gs, '').split(' ')); // Try to remove code blocks, probably misses a bit, but who's counting anyways?
 	const wordCountByPost = wordsByPost.map(p => p.length);
 	const wordCountTotal = wordCountByPost.reduce((p, c) => p + c, 0);
 	const wordCountAverage = Math.round(wordCountTotal / posts.length);
 	// const allWords = wordsByPost.flat(1).map(w => w.trim().replace(/(['"’“”`.,;:?!\[\]\(\)\{\}]|\n)+/g, ''));
-	const cssCount = wordsByPost.flat(1).filter(w => w.trim().replace(/(['"’“”`.,;:?!\[\]\(\)\{\}]|\n)+/g, '') === 'CSS').length;
+	// const cssCount = wordsByPost.flat(1).filter(w => w.trim().replace(/(['"’“”`.,;:?!\[\]\(\)\{\}]|\n)+/g, '') === 'CSS').length;
+	const cssCount = wordsByPost.flat(1).join(' ').match(/\bCSS\b/g, '').length;
 	const cssCountOverTotal = cssCount / wordCountTotal; // Given the word CSS is going to be less frequent than all words, this number will always be under 1
 	const cssCountExpo = mathClamp(2, mathExpo(cssCountOverTotal), 3); // Clamp to 2 or 3
 	const cssCountPerSign = cssCountExpo === 3 ? '‰' : '%'; // permille or percent
@@ -361,7 +362,7 @@
 	</div>
 </div>
 
-<p class="fontStyle-italic">The info above is manually entered, though it used to be Nike Running Club data pulled <a href="/blog/nerd-snipped-into-importing-nike-running-club-into-strava-api/">into Strava, then read by my site via their API</a> before it went premium.</p>
+<p class="fontStyle-italic fontSize-smaller">The info above is manually entered whenever I remember to log a run (though it used to be Nike Running Club data pulled <a href="/blog/nerd-snipped-into-importing-nike-running-club-into-strava-api/">into Strava, then read by my site via their API</a> before it went premium).</p>
 
 <h2 class="running"><span aria-hidden="true">🕹️</span> Gaming</h2>
 {{>
