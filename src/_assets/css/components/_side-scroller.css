@@ -24,7 +24,7 @@ side-scroller {
 		--_sidescroller-offset-block: var(--sidescroller-offset-block, 0px);
 		--_sidescroller-offset-block-calc: var(--_sidescroller-offset-block);
 		--_sidescroller-thumb-inline-size: clamp(min(90%, max(1rem, 10%)), var(--_sidescroller-ratio, 0.5) * 100%, 100%);
-		--_sidescroller-thumb-block-size: min(100%, max(6px, var(--sidescroller-thumb-block-size, 8px)));
+		--_sidescroller-thumb-block-size: min(100%, var(--_sidescroller-block-size-calc), max(6px, var(--sidescroller-thumb-block-size, 8px)));
 		--_sidescroller-thumb-block-size-calc: var(--_sidescroller-thumb-block-size);
 		--_sidescroller-block-size: max(8px, var(--sidescroller-block-size, 14px));
 		--_sidescroller-block-size-calc: var(--_sidescroller-block-size);
@@ -41,32 +41,43 @@ side-scroller {
 
 		scrollbar-width: none;
 
-		&[can-expand],
-		&[os-appearance='windows'] {
-			transition-property: --_sidescroller-thumb-block-size-calc, --_sidescroller-block-size-calc, --_sidescroller-offset-block-calc, --_sidescroller-inset-block-calc;
-			transition-duration: 125ms;
-			transition-timing-function: ease-in-out;
+		@media (prefers-reduced-motion: no-preference) {
+			&[can-expand],
+			&[os-appearance='windows'] {
+				transition-property: --_sidescroller-thumb-block-size-calc, --_sidescroller-block-size-calc, --_sidescroller-offset-block-calc, --_sidescroller-inset-block-calc;
+			}
+
+			& .side-scroller-button > svg {
+				transition-property: transform;
+			}
+
+			&[can-expand],
+			&[os-appearance='windows'],
+			& .side-scroller-button > svg {
+				transition-duration: 125ms;
+				transition-timing-function: ease-in-out;
+			}
 		}
 
 		&[can-expand] {
-			--_sidescroller-thumb-block-size-calc: min(100%, var(--_sidescroller-thumb-block-size));
+			--_sidescroller-thumb-block-size-calc: min(var(--_sidescroller-block-size-calc), var(--_sidescroller-thumb-block-size));
 			--_sidescroller-block-size-calc: calc(var(--_sidescroller-block-size) * 0.5);
 			--_sidescroller-offset-block-calc: calc(var(--_sidescroller-offset-block) + (var(--_sidescroller-block-size) * 0.5));
 
 			&:focus-within,
 			&:has(.side-scroller-input:hover, .side-scroller-button:hover) {
-				--_sidescroller-thumb-block-size-calc: var(--_sidescroller-thumb-block-size);
+				--_sidescroller-thumb-block-size-calc: min(var(--_sidescroller-block-size-calc), var(--_sidescroller-thumb-block-size));
 				--_sidescroller-block-size-calc: var(--_sidescroller-block-size);
 				--_sidescroller-offset-block-calc: var(--_sidescroller-offset-block);
 			}
 		}
 
 		&[os-appearance='windows'] {
-			--_sidescroller-thumb-block-size-calc: calc(var(--_sidescroller-block-size) * 0.25);
+			--_sidescroller-thumb-block-size-calc: min(var(--_sidescroller-block-size-calc), var(--_sidescroller-block-size) * 0.25);
 			--_sidescroller-inset-block-calc: calc(var(--_sidescroller-block-size) * 0.375);
 
 			&:has(.side-scroller-input:is(:hover, :focus-visible, :active), .side-scroller-button:hover) {
-				--_sidescroller-thumb-block-size-calc: calc(var(--_sidescroller-block-size) - 4px);
+				--_sidescroller-thumb-block-size-calc: min(var(--_sidescroller-block-size-calc), var(--_sidescroller-block-size) - 4px);
 				--_sidescroller-inset-block-calc: min(2px);
 			}
 		}
@@ -84,6 +95,7 @@ side-scroller {
 			box-sizing: border-box;
 			flex: 0 0 auto;
 			display: flex;
+			max-block-size: var(--_sidescroller-block-size-calc); /* Safari fix */
 			aspect-ratio: 1;
 			margin-inline: 2px;
 			padding: 0;
@@ -115,8 +127,15 @@ side-scroller {
 			& > svg {
 				block-size: 100%;
 				inline-size: auto;
+
 				fill: currentColor;
+
+				transform: scale(0);
 			}
+		}
+
+		&:has(.side-scroller-input:is(:hover, :focus-visible, :active), .side-scroller-button:is(:hover, :focus-visible)) .side-scroller-button > svg {
+			transform: scale(1);
 		}
 
 		& .side-scroller-input {
@@ -131,6 +150,7 @@ side-scroller {
 			color: inherit;
 			background: transparent;
 
+			&::-webkit-slider-container,
 			&::-webkit-slider-runnable-track {
 				block-size: 100%;
 
@@ -146,7 +166,7 @@ side-scroller {
 			&::-webkit-slider-thumb {
 				block-size: var(--_sidescroller-thumb-block-size-calc);
 				inline-size: var(--_sidescroller-thumb-inline-size);
-				margin-block: var(--_sidescroller-inset-block-calc, 0);
+				margin-block: calc((var(--_sidescroller-block-size-calc) - var(--_sidescroller-thumb-block-size-calc)) / 2);
 
 				appearance: none;
 				border-radius: var(--_sidescroller-thumb-radius);
@@ -157,7 +177,7 @@ side-scroller {
 			&::-moz-range-thumb {
 				block-size: var(--_sidescroller-thumb-block-size-calc);
 				inline-size: var(--_sidescroller-thumb-inline-size);
-				margin-block: var(--_sidescroller-inset-block-calc, 0);
+				margin-block: calc((var(--_sidescroller-block-size-calc) - var(--_sidescroller-thumb-block-size-calc)) / 2);
 
 				appearance: none;
 				border-radius: var(--_sidescroller-thumb-radius);
