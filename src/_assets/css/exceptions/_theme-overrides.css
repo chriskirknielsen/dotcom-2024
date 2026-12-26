@@ -627,6 +627,10 @@ html[data-theme='cyberpunk'] {
 		border-image: initial;
 		background: color-mix(in hsl, var(--color-surface), transparent);
 	}
+
+	& .dl-tile > dt > :any-link {
+		--LINK-color: var(--color-text);
+	}
 }
 
 @keyframes --cyberpunkCta {
