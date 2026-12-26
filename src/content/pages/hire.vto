@@ -31,15 +31,21 @@
         edu: [
             {
                 title: 'Graphic design studies',
-                info: 'e&#8209;artsup Lyon and Paris, France',
+                info: 'e&#8209;artsup Lyon and Paris, France', // Non-breaking hyphen!
                 dates: ['2011', '2015'],
                 description: '4 years studying graphic design as a whole: typography and colour theory, print and motion design, and traditional arts.',
             },
             {
-                title: 'Baccalauréat E.S.',
+                title: 'Baccalauréat série Économique et Sociale',
                 info: 'Lyon, France',
                 dates: ['2010'],
                 description: 'French high school diploma, with a “major” in socio-economics.',
+            },
+            {
+                title: 'HTML, CSS, PHP',
+                info: 'Le Site du Zér0 (now OpenClassrooms)',
+                dates: ['2004'],
+                description: 'Started reading tutorials about web development around 2004 to build my first web site. I’ve been learning ever since.',
             },
         ],
         skills: {
@@ -100,7 +106,7 @@
             </p>
             
             <p class="underdot-group-secondary">
-                {{ set itemDates = []; /* Reset on every list item */ }}
+                {{> let itemDates = []; /* Reset on every list item */ }}
                 {{ for i, date of entry.dates }}
                     {{ set d = String(date) }}
                     {{ set parts = d.split('-') }}

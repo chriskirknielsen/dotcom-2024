@@ -43,6 +43,7 @@
 					{{ /set }}
 					{{ set descriptionMarkup }}
 					<p>
+						{{ if post.data.externalHost }}On {{ post.data.externalHost }}: {{ /if -}}
 						{{- post.data.summary || post.excerpt }}
 						{{ for t of (post.data.tags || post.tags) |> startsWith('_', false) }}
 							<span class="icon-text-pair | fontSize-smaller"><span class="icon-text-icon | color-accent">#&hairsp;</span><span class="icon-text-text">{{ t }}</span></span>
