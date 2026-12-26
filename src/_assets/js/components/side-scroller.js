@@ -12,21 +12,25 @@ class SideScroller extends HTMLElement {
 			display: block;
 			inline-size: max-content;
 		}
-		
+
 		slot[name="scroller"] {
 			position: sticky;
 			inset-inline: var(--_sidescroller-inset-inline, 0px);
 	
 			box-sizing: border-box;
 			display: flex;
-			block-size: var(--_sidescroller-block-size-calc);
+			block-size: calc(var(--_sidescroller-offset-block-calc, 0px) + var(--_sidescroller-block-size-calc));
 			inline-size: calc(100% - 2 * var(--_sidescroller-inset-inline, 0px));
-			margin-block-start: var(--_sidescroller-offset-block-calc, 0px);
 			margin-inline: auto;
+			padding-block-start: var(--_sidescroller-offset-block-calc, 0px);
 	
 			background: var(--_sidescroller-track-color);
 		}
-	
+
+		slot[name="scroller"]:not([hidden]) {
+			background-clip: content-box !important;
+		}
+
 		slot[name="scroller"][hidden] {
 			display: none !important;
 		}
