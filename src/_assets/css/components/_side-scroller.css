@@ -65,6 +65,7 @@ side-scroller {
 			--_sidescroller-offset-block-calc: calc(var(--_sidescroller-offset-block) + (var(--_sidescroller-block-size) * 0.5));
 
 			&:focus-within,
+			&.has-slot-hover,
 			&:has(.side-scroller-input:hover, .side-scroller-button:hover) {
 				--_sidescroller-thumb-block-size-calc: min(var(--_sidescroller-block-size-calc), var(--_sidescroller-thumb-block-size));
 				--_sidescroller-block-size-calc: var(--_sidescroller-block-size);
@@ -76,6 +77,7 @@ side-scroller {
 			--_sidescroller-thumb-block-size-calc: min(var(--_sidescroller-block-size-calc), var(--_sidescroller-block-size) * 0.25);
 			--_sidescroller-inset-block-calc: calc(var(--_sidescroller-block-size) * 0.375);
 
+			&.has-slot-hover,
 			&:has(.side-scroller-input:is(:hover, :focus-visible, :active), .side-scroller-button:hover) {
 				--_sidescroller-thumb-block-size-calc: min(var(--_sidescroller-block-size-calc), var(--_sidescroller-block-size) - 4px);
 				--_sidescroller-inset-block-calc: min(2px);

@@ -34,7 +34,7 @@ class SideScroller extends HTMLElement {
 		slot[name="scroller"][hidden] {
 			display: none !important;
 		}
-	`;
+	`; // The background-clip is in another block because my CSS processor decides to split all the properties up and it messes it up...
 
 	static svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><path d="M1.28 5.43 6.5 8.42a.5.5 0 0 0 .74-.56L6.52 5l.72-2.86a.5.5 0 0 0-.74-.56L1.28 4.57a.5.5 0 0 0 0 .86"/></svg>`;
 
@@ -112,6 +112,8 @@ class SideScroller extends HTMLElement {
 		this.addEventListener('scroll', this._handleScroll);
 		this.addEventListener('click', this._handleClick);
 		this.addEventListener('keydown', this._handleKey);
+		this.shadow.querySelector(`[name="scroller"]`).addEventListener('mouseenter', this._handleHover.bind(this));
+		this.shadow.querySelector(`[name="scroller"]`).addEventListener('mouseleave', this._handleHover.bind(this));
 		this._slider.addEventListener('input', this._handleSlide.bind(this));
 		window.addEventListener('resize', this._handleRatio.bind(this)); // Needed for zoom changes
 		// ^ Re-binding these so `this` maps to the component, not the original event target (i.e. the slider, the buttons, and the window)
@@ -131,6 +133,8 @@ class SideScroller extends HTMLElement {
 		this.removeEventListener('scroll', this._handleScroll);
 		this.removeEventListener('click', this._handleClick);
 		this.removeEventListener('keydown', this._handleKey);
+		this.shadow.querySelector(`[name="scroller"]`).removeEventListener('mouseenter', this._handleHover.bind(this));
+		this.shadow.querySelector(`[name="scroller"]`).removeEventListener('mouseleave', this._handleHover.bind(this));
 		this._slider.removeEventListener('input', this._handleSlide);
 		window.removeEventListener('resize', this._handleRatio);
 		this._resizeObserver.disconnect();
@@ -216,6 +220,10 @@ class SideScroller extends HTMLElement {
 		const ratio = Math.max(0, Math.min(1, this[this._props.size] / this[this._props.scrollSize]));
 		this.style.setProperty('--_sidescroller-ratio', ratio.toFixed(3));
 		this.shadow.querySelector('slot[name="scroller"]').hidden = ratio >= 1; // Hide the scrollbar if there is no overflow
+	}
+
+	_handleHover(e) {
+		this.classList.toggle('has-slot-hover', e.type === 'mouseenter');
 	}
 }
 
