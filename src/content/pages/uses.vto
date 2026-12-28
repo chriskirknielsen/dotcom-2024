@@ -134,7 +134,7 @@ The [colophon](/colophon/) covers it all!
 
 ### My macOS dock
 
-My personal laptop’s pinned applications list looks a bit like this (Dark Mode 24/7!), minus a few utilities like the scanner/printer or bin we don’t care much about.
+My personal laptop’s pinned applications list looks a bit like this (Dark Mode 24/7!), plus a few utilities like the scanner/printer, settings, or recycle bin I’ve omitted. My work one isn’t too different, except there are some inevitable ones like Figma, Slack, Zoom, Teams (ugh), and Outlook.
 
 {{ set macosDockIcons = {
 	'finder': 'Finder',
@@ -153,7 +153,6 @@ My personal laptop’s pinned applications list looks a bit like this (Dark Mode
 	'fork': 'Fork',
 	'messages': 'Messages',
 	'1password': '1Password',
-	'settings': 'Settings',
 } }}
 <div class="macos-dock-wrapper"><div class="macos-dock"><side-scroller can-expand class="macos-dock-inner"><ul class="macos-dock-list">
 {{- for file, label of macosDockIcons -}}
