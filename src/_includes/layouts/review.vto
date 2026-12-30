@@ -7,7 +7,7 @@
 {{ if mediaType === 'books' }}
 	{{ set metaInfo = { 'Author': author } }}
 {{ else if mediaType === 'shows' }}
-	{{ set metaInfo = { [season.includes('–') ? 'Seasons' : 'Season']: season } }}
+	{{ set metaInfo = { [isSeries ? 'Series' : (season.includes('–') ? 'Seasons' : 'Season')]: season } }}
 {{ else if mediaType === 'movies' }}
 	{{ set metaInfo = { 'Director': director } }}
 {{ else if mediaType === 'music' }}
