@@ -1,6 +1,12 @@
 {{# Enable filters to be usable in Vento's >-prefixed JS blocks #}}
 {{ export function slugifier(str) }}{{- str |> slugify -}}{{ /export }}
 
+{{ export function makeUnbreakableNumber(str) -}}
+{{# Keep numbers (Arabic or Roman) before colons "grouped" with the preceding text to prevent orphaned numbers
+    e.g. "Foo Bar 3: Quxbuz" should line-break after ":", not before "3" #}}
+{{- str.replace(/(.*[A-Za-z]+) ((?:X?(?:I{1,3}|IV|V|VI{0,3}|IX|X))|[1-9]+): (.+)/, `$1 $2: $3`) -}}
+{{- /export }}
+
 {{# Gaming Platform Icon #}}
 {{ export function getPlatformIcon(platformName, baseSize = 16) }}
 	{{ set platformSlug = platformName |> slugify }}

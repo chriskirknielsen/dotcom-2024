@@ -24,7 +24,7 @@
 }
 ---
 
-{{ import { slugifier, starRatingTemplate } from "../../_includes/globals.vto" }}
+{{ import { slugifier, makeUnbreakableNumber, starRatingTemplate } from "../../_includes/globals.vto" }}
 {{> const gameReviews = collections['_reviews'].filter(r => r.data.mediaType === 'games'); }}
 
 {{ echo |> markdown }}
@@ -81,7 +81,8 @@
 
 <div class="expander-group | flow" id="gaming-library-expander">
 {{> let loopIndex = 0 }}
-{{ for platform, games of gameslibrary.data |> filter(g => !g.isTrophyEntryOnly) |> groupBy('platform') |> Object.entries |> sortEntries(Object.keys(platformLabels)) |> Object.fromEntries }}
+{{ set ownedGames = gameslibrary.data |> filter(g => !g.isTrophyEntryOnly) }}
+{{ for platform, games of ownedGames |> groupBy('platform') |> Object.entries |> sortEntries(Object.keys(platformLabels)) |> Object.fromEntries }}
 	{{> loopIndex++ }}
 	{{ set platformSlug = platform |> toLowerCase |> replace(' ', '-') }}
 	{{ set expanderLabel }}
@@ -99,10 +100,7 @@
 					else if (game.title.includes('Grand Theft Auto') && game.title.toUpperCase().includes('VI')) { game._accentColor = '#ff99f9'; } // GTA 6 and Vice City (Stories)
 					else if (game.title.includes('Deus Ex') || game.title.startsWith('Ghost of')) { game._accentColor = '#ffe38d'; }
 
-					
-					// Keep numbers (Arabic or Roman) before colons "grouped" with the preceding text to prevent orphaned numbers
-					//? e.g. "Foo Bar 3: Quxbuz" should line-break after ":", not before "3"
-					game.title = game.title.replace(/(.*[A-Za-z]+) ((?:X?(?:I{1,3}|IV|V|VI{0,3}|IX|X))|[1-9]+): (.+)/, `$1 $2: $3`);
+					game.title = makeUnbreakableNumber(game.title);
 
 					if (game._reviewUrl) {
 						// If a review URL is hardcoded, use that and try to set its rating to match
@@ -294,7 +292,7 @@
 {{ /set }}
 
 {{ if trophyTotal === 0 }}
-{{# Something failed during the API data capture #}}
+{{> console.log(`Something went wrong during the psn-api data capture`) }}
 {{ else if gameslibrary.meta.totalTrophyData }}
 	{{ set trophyGames = gameslibrary.data.filter((g) => g.trophyProgress > 0).sort((a, b) => Date.parse(b.trophyLastUpdate) - Date.parse(a.trophyLastUpdate)) }}
 	{{ expander trophyExpanderLabel }}
@@ -361,10 +359,10 @@
 		</div>
 	{{ /expander }}
 {{ else }}
-	<div class="fontSize-smaller">
-		{{ trophyExpanderLabel }}:
-		{{ trophyLevelCounts }}
-	</div>
+<div class="fontSize-smaller">
+	{{ trophyExpanderLabel }}:
+	{{ trophyLevelCounts }}
+</div>
 {{ /if }}
 </div>
 
