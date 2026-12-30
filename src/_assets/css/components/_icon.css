@@ -53,6 +53,6 @@
 }
 
 /* Override for a re-used symbol */
-symbol[id^='svg__'] {
+symbol[id^='svg__']:not([fill='currentColor'i]) {
 	fill: var(--svg-icon-fill-override, transparent);
 }
