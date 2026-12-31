@@ -329,6 +329,7 @@
 	{{ component 'cta', {
 		url: '/blog/',
 		label: 'Bloggy Corner',
+		icon: 'note',
 		inline: true,
 	} }}
 	has {{ collections['_posts'].length }} blogposts available.
@@ -336,22 +337,34 @@
 	{{ component 'cta', {
 		url: '/projects/',
 		label: 'Projects',
+		icon: 'hammer',
 		inline: true,
 	} -}},
 	{{ component 'cta', {
 		url: '/fonts/',
 		label: 'Fonts',
+		icon: 'font-file',
 		inline: true,
 	} -}},
 	{{ component 'cta', {
 		url: '/designs/',
 		label: 'Designs',
+		icon: 'shirt',
 		inline: true,
 	} -}},
 	or
 	{{ component 'cta', {
 		url: '/reviews/',
 		label: 'Reviews',
+		icon: 'star',
 		inline: true,
-	} }} pages, and even more linked in the footer below.
+	} }} pages,
+	and even more linked in the
+	{{ component 'cta', {
+		url: '/sitemap/',
+		label: 'Sitemap',
+		icon: 'world',
+		inline: true,
+	} }}
+	or footer below.
 </p>
