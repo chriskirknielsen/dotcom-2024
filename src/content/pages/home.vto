@@ -329,6 +329,29 @@
 	{{ component 'cta', {
 		url: '/blog/',
 		label: 'Bloggy Corner',
+		inline: true,
 	} }}
 	has {{ collections['_posts'].length }} blogposts available.
+	Then there’s also the
+	{{ component 'cta', {
+		url: '/projects/',
+		label: 'Projects',
+		inline: true,
+	} -}},
+	{{ component 'cta', {
+		url: '/fonts/',
+		label: 'Fonts',
+		inline: true,
+	} -}},
+	{{ component 'cta', {
+		url: '/designs/',
+		label: 'Designs',
+		inline: true,
+	} -}},
+	or
+	{{ component 'cta', {
+		url: '/reviews/',
+		label: 'Reviews',
+		inline: true,
+	} }} pages, and even more linked in the footer below.
 </p>
