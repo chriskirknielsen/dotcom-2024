@@ -35,6 +35,7 @@
 		.heading-anchor
 	) {
 	text-decoration-color: var(--LINK-color);
+	text-decoration-color: color-mix(var(--LINK-color), var(--color-canvas)); /* Simulate transparency */
 }
 
 /* A link whose contents shouldn't all get underlined, only the specified label */
