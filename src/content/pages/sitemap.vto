@@ -2,7 +2,7 @@
 {
 	permalink: '/sitemap/',
 	title: 'Sitemap',
-	summary: 'A curated map of this website’s content.',
+	summary: 'An incomplete, curated map of this website’s content.',
 	layout: 'page.vto',
     tags: ['_og'],
     sitemap: [
@@ -110,16 +110,17 @@
     {{ for group of items }}
         {{ if (group.heading) }}
         <div>
-            <h2>
-            {{ if (group.link) }}<a href="{{ group.link }}">{{ /if }}
-                {{ group.heading }}
-            {{ if (group.link) }} 🔗</a>{{ /if }}
-            </h2>
+            <h2>{{ group.heading }}</h2>
             {{ if group.note }}
             <p>{{ group.note }}</p>
             {{ /if }}
         {{ /if }}
             <ul>
+            {{ if (group.heading && group.link) }}
+                <li>
+                    <a href="{{ group.link }}"{{ if group.link === permalink }} aria-current="page"{{ /if }}>{{ group.heading }}</a>
+                </li>
+            {{ /if }}
             {{ for item of group.items }}
                 <li>
                     <a href="{{ item.link }}"{{ if item.link === permalink }} aria-current="page"{{ /if }}>{{ item.label }}</a>
