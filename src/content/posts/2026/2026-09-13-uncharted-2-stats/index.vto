@@ -973,7 +973,7 @@ PS2: I’d love to create an archive site for all user stats for U2 and U3, if o
 document.addEventListener('DOMContentLoaded', () => {
     const lastGameDate = document.querySelector('#u2-last-game-date time');
     if (!lastGameDate || typeof Temporal === 'undefined') { return; }
-    const startingPoint = Temporal.PlainDate.from(lastGameDate.getAttribute('datetime'));
+    const startingPoint = Temporal.PlainDate.from(lastGameDate.getAttribute('datetime').replace('Z',''));
     const todaysDate = Temporal.PlainDate.from(new Date().toISOString().split('T').shift());
     let daysSince = todaysDate.since(startingPoint, { smallestIncrement: 'days', roundingIncrement: 1, roundingMode: 'floor' }).total('days');
     if (Intl) { daysSince = new Intl.NumberFormat('en-US').format(daysSince); }
