@@ -1,0 +1,145 @@
+---js
+{
+	permalink: '/sitemap/',
+	title: 'Sitemap',
+	summary: 'A curated map of this website’s content.',
+	layout: 'page.vto',
+    tags: ['_og'],
+    sitemap: [
+        {
+            heading: "Writing",
+            items: [
+                {
+                    label: "Blog",
+                    link: "/blog/",
+                    items: [
+                        { label: "RSS feed", link: "/rss.xml", },
+                        { label: "All Tags", link: "/tags/" },
+                        { label: "Elsewhere", link: "/elsewhere/" },
+                    ]
+                },
+                {
+                    label: "Reviews",
+                    link: "/reviews/",
+                    items: [
+                        { label: "Books", link: "/reviews/books/", },
+                        { label: "Shows", link: "/reviews/shows/", },
+                        { label: "Movies", link: "/reviews/movies/", },
+                        { label: "Music", link: "/reviews/music/", },
+                        { label: "Games", link: "/reviews/games/", },
+                    ]
+                },
+            ]
+        },
+        {
+            heading: 'Work',
+            items: [
+                { label: "Designs", link: "/designs/" },
+                { label: "Fonts", link: "/fonts/" },
+                { label: "Projects", link: "/projects/" },
+            ]
+        },
+        {
+            heading: 'Utility',
+            items: [
+                { label: "Colophon", link: "/colophon/" },
+                { label: "Stats", link: "/stats/" },
+                { label: "Search", link: "/search/" },
+                { label: "Archives", link: "/archives/" },
+            ]
+        },
+        {
+            heading: 'About',
+            link: "/about/",
+            items: [
+                { label: "Contact", link: "/contact/" },
+                { label: "CV/Résumé", link: "/hire/" },
+                { label: "Languages", link: "/languages/" },
+                { label: "Uses", link: "/uses/" },
+                { label: "Now", link: "/now/" },
+            ]
+        },
+        {
+            heading: 'Slash Pages',
+            link: "/slashes/",
+            note: "<em>(all remaining slash pages are distributed across the other categories)</em>",
+            items: [
+                { label: "A.I. Policy", link: "/ai-policy/" },
+                { label: "Sitemap", link: "/sitemap/" },
+                { label: "Styleguide", link: "/style/" },
+                { label: "Support", link: "/support/" },
+            ]
+        },
+        {
+            heading: "Hobbies",
+            items: [
+                {
+                    label: "Games",
+                    link: "/games/",
+                    items: [{ label: "Games Library", link: "/games/library/", }]
+                },
+                {
+                    label: "Music",
+                    link: "/music/",
+                    items: [{ label: "Concert Stubs", link: "/music/concerts/", }]
+                },
+            ]
+        },
+        {
+            heading: 'External',
+            items: [
+                { label: "Blogroll", link: "/blogroll/" },
+                { label: "Webring", link: "/webring/" },
+            ]
+        },
+        {
+            heading: 'Other',
+            items: [
+                { label: "404", link: "/404/" },
+                { label: "CSS Logo", link: "/css-logo/" },
+                { label: "Danish Page", link: "/da/" },
+                { label: "French Page", link: "/fr/" },
+            ]
+        },
+    ],
+}
+---
+<p class="textAlign-center | h2"><a href="/">Home page</a></p>
+
+{{ function generateSitemap(items) }}
+    {{ for group of items }}
+        {{ if (group.heading) }}
+        <div>
+            <h2>
+            {{ if (group.link) }}<a href="{{ group.link }}">{{ /if }}
+                {{ group.heading }}
+            {{ if (group.link) }} 🔗</a>{{ /if }}
+            </h2>
+            {{ if group.note }}
+            <p>{{ group.note }}</p>
+            {{ /if }}
+        {{ /if }}
+            <ul>
+            {{ for item of group.items }}
+                <li>
+                    <a href="{{ item.link }}"{{ if item.link === permalink }} aria-current="page"{{ /if }}>{{ item.label }}</a>
+                    {{ if item.items }}{{ generateSitemap([item]) }}{{ /if }}
+                </li>
+            {{ /for }}
+            </ul>
+        {{ if (group.heading) }}
+            </div>
+        {{ /if }}
+    {{ /for }}
+{{ /function }}
+
+<div class="sitemap flow">{{ generateSitemap(sitemap) }}</div>
+
+<style>
+.sitemap {
+    columns: 12em 3;
+    column-gap: var(--layout-gutter);
+    break-inside: avoid;
+}
+.sitemap > div { break-inside: avoid; }
+</style>

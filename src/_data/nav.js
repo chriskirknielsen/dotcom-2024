@@ -31,9 +31,9 @@ export default {
 			{ path: '/fonts/', label: 'Fonts' },
 			{ path: '/colophon/', label: 'Colophon' },
 			{ path: '/stats/', label: 'Stats' },
-			{ path: '/blogroll/', label: 'Blogroll' },
 			{ path: '/webring/', label: 'Webring' },
 			{ path: '/search/', label: 'Search' },
+			{ path: '/sitemap/', label: 'Sitemap' },
 		],
 		[
 			{ path: '/reviews/', label: 'Reviews' },
