@@ -48,45 +48,65 @@
                 description: 'Started reading tutorials about web development around 2004 to build my first web site. I’ve been learning ever since.',
             },
         ],
-        skills: {
-            'Front-End': {
-                html: 'HTML',
-                css: 'CSS',
-                sass: 'Sass/SCSS',
-                svg: 'SVG',
-                js: 'JavaScript',
-                // markdown: 'Markdown',
+        skills: [
+            {
+                label: 'Front-End',
+                size: 6,
+                items: {
+                    html: 'Semantic HTML',
+                    css: 'CSS',
+                    sass: 'Sass/SCSS',
+                    svg: 'SVG',
+                    js: 'JavaScript',
+                    // markdown: 'Markdown',
+                }
             },
-            'Templating / Server-Side': {
-                nodejs: 'NodeJS',
-                eleventy: 'Eleventy',
-                nunjucks: 'Nunjucks',
-                vento: 'Vento',
-                liquid: 'Liquid',
-                php: 'PHP',
-                sql: 'SQL',
+            {
+                label: 'CMS / Platforms',
+                size: 3,
+                items: {
+                    wordpress: 'WordPress',
+                    shopify: 'Shopify',
+                    webflow: 'Webflow',
+                }
             },
-            'Workflow': {
-                git: 'git',
-                github: 'GitHub',
-                gitlab: 'GitLab',
-                bitbucket: 'Bitbucket',
-                npm: 'npm',
-                netlify: 'Netlify Deploys',
+            {
+                label: 'Workflow',
+                size: 5,
+                items: {
+                    git: 'git',
+                    github: 'GitHub',
+                    gitlab: 'GitLab',
+                    bitbucket: 'Bitbucket',
+                    npm: 'npm',
+                    netlify: 'Netlify Deploys',
+                }
             },
-            'CMS / Platforms': {
-                wordpress: 'WordPress',
-                shopify: 'Shopify',
-                webflow: 'Webflow',
+            {
+                label: 'Designing',
+                size: 4,
+                items: {
+                    figma: 'Figma',
+                    photoshop: 'Photoshop',
+                    illustrator: 'Illustrator',
+                    aftereffects: 'After Effects',
+                }
+            },
+            {
+                label: 'Templating / Server-Side',
+                size: 4,
+                items: {
+                    nodejs: 'NodeJS',
+                    eleventy: 'Eleventy',
+                    nunjucks: 'Nunjucks',
+                    vento: 'Vento',
+                    liquid: 'Liquid',
+                    php: 'PHP',
+                    sql: 'SQL',
+                }
             },
             // TODO Libraries? jQuery, DevExtreme, maybe Vue?
-            'Designing': {
-                figma: 'Figma',
-                photoshop: 'Photoshop',
-                illustrator: 'Illustrator',
-                aftereffects: 'After Effects',
-            },
-        }
+        ]
     },
     eleventyComputed: {
 		ogImageSummary: (data) => data.summary,
@@ -185,32 +205,36 @@
     <h2>Education</h2>
     <ul>{{ await getResumeList(cv.edu) }}</ul>
 
-    <h2>Skills</h2>
     {{ async function aboutIcon(icon, label) }}
-    <span class="icon-badge-list-item">
-        <span class="icon-badge-list-icon">{{ svg `${icon}-icon`, { class: 'inline-icon inline-icon--center' } }}</span>
+    <li class="icon-badge-list-item">
+        <span class="icon-badge-list-icon">{{ svg icon, { class: 'inline-icon inline-icon--center' } }}</span>
         <span class="icon-badge-list-label">{{ label }}</span>
-    </span>
+    </li>
     {{ /function }}
-    <ul class="icon-badge-list | textAlign-start" style="--GAP: var(--size-s);">
-    {{ for toolLabel, toolItems of cv.skills -}}
-        <li class="inline-list">
-            <strong>{{ toolLabel }}:</strong>
-            {{ for icon, label of toolItems }}
-                {{ await aboutIcon(icon, label) }}
+    <h2>Skills</h2>
+    <div class="skills-grid-wrap">
+        <ul class="skills-grid">
+            {{ for toolData of cv.skills -}}
+                <li class="skills-grid-item" style="--skill-col-count:span {{ toolData.size || 2 }};">
+                    <h3 class="h4" data-toc="false">{{ toolData.label }}</h3>
+                    <ul class="icon-badge-list">
+                        {{ for icon, label of toolData.items }}
+                            {{ await aboutIcon(`${icon}-icon`, label) }}
+                        {{ /for }}
+                    </ul>
+                </li>
             {{ /for }}
-        </li>
-    {{- /for }}
-        <li>
-            <strong>Spoken languages:</strong>
-            English (fluent),
-            French (fluent),
-            Danish (fluent),
-            Italian (conversational),
-            Japanese (basic)
-        </li>
-        <li><strong>Also:</strong> resourceful, devilishly detailed, humour-adoring, and proficient prompt engineer (as in, I’m comfortable using command line prompts)</li>
-    </ul>
+            <li class="skills-grid-item" style="--skill-col-count:span 5">
+                <h3 class="h4" data-toc="false">Languages</h3>
+                <ul class="icon-badge-list">
+                    {{ for [icon, label] of [['star', 'English (fluent)'], ['star', 'French (fluent)'], ['star', 'Danish (fluent)'], ['handshake', 'Italian (conversational)'], ['lock', 'Japanese (basic)']] }}
+                        {{ await aboutIcon(icon, label) }}
+                    {{ /for }}
+                </ul>
+            </li>
+        </ul>
+    </div>
+    <p><strong>Also:</strong> resourceful, devilishly detailed, humour-adoring, and proficient prompt engineer (as in, I’m comfortable using command line prompts).</p>
 </section>
 
 <hr class="hero-like" data-cv-switcher-prop="hide">
@@ -227,8 +251,43 @@
     {{ writeUpMarkup }}
 </section>
 
-{{# Makes the "tæ" in "Vitæ" look better for themes with uppercase hero headings #}}
-<style>html:is([data-theme="cyberpunk"], [data-theme="director"]) .hero-heading--vitae { letter-spacing: -0.125em; }</style>
+<style>
+/* Makes the "tæ" in "Vitæ" look better for themes with a hero using uppercase headings */
+html:is([data-theme="cyberpunk"], [data-theme="director"]) .hero-heading--vitae { letter-spacing: -0.125em; }
+
+.skills-grid-wrap {
+    container-type: inline-size;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+    grid-auto-flow: dense;
+    gap: var(--size-s);
+    list-style-type: '';
+}
+
+.skills-grid-item {
+    grid-column: span 2;
+    display: grid;
+    place-content: start;
+    gap: var(--size-s);
+    padding: var(--size-m);
+    
+    border-radius: var(--_corner);
+    background: var(--color-surface);
+    box-shadow: var(--_shadow);
+}
+
+@container (inline-size > 48rem) {
+    .skills-grid {
+        grid-template-columns: repeat(9, 1fr);
+    }
+    .skills-grid-item {
+        grid-column: var(--skill-col-count, span 2);
+    }
+}
+</style>
 
 <script>
 {{ js 'resumeScript' }}

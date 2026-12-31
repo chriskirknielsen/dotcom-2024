@@ -85,10 +85,8 @@ li:has(> .list-item-icon) {
 	--pad: max(2 * var(--stroke), 3px);
 
 	list-style-type: '';
-
-	& > :not(:first-child) {
-		margin-block-start: var(--GAP, var(--size-s));
-	}
+	text-wrap: balance;
+	line-height: calc(1lh + 2 * var(--pad));
 }
 
 .icon-badge-list-item {
@@ -105,11 +103,13 @@ li:has(> .list-item-icon) {
 }
 
 @supports (flex-wrap: balance) {
-	.icon-badge-list > .inline-list:has(.icon-badge-list-item) {
+	.icon-badge-list {
 		display: flex;
 		flex-wrap: balance;
 		gap: var(--size-xs);
 		align-items: center;
+
+		line-height: inherit;
 	}
 
 	.icon-badge-list-item {
