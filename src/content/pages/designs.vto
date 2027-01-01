@@ -11,13 +11,24 @@
 
 {{ set activeDesigns = designs.filter(d => d.showInGallery) }}
 
-<p class="textAlign-center">
-	<span class="fontWeight-bold"><span class="icon-text-pair">{{ svg 'handshake', { class: 'inline-icon inline-icon--center linecap-auto' } }} If</span>
-	you want to commission a design from me, <a href="/contact/">reach out</a>!</span>
-	<br>
-	<span class="icon-text-pair">{{ svg 'font-file', { class: 'inline-icon inline-icon--center linecap-auto' } }} Oh</span>, and I have
-	also designed a few <a href="/fonts/">fonts</a>.
-</p>
+<ul class="inline-list | textAlign-center">
+	<li><span class="icon-text-pair">{{ svg 'no-ai', { class: 'inline-icon inline-icon--center linecap-auto' } }} A.I.-free</span>, always</li>
+
+	<li><span class="icon-text-pair">{{ svg 'handshake', { class: 'inline-icon inline-icon--center linecap-auto' } }} Commissions</span>
+	open, <a href="/contact/">reach out</a></li>
+
+	<li><span class="icon-text-pair">{{ svg 'font-file', { class: 'inline-icon inline-icon--center linecap-auto' } }} <a href="/fonts/">Fonts</a></span>
+	I made</li>
+</ul>
+
+<div class="textAlign-center textWrap-balance fontSize-smaller" style="--flow-space: var(--size-xs)">
+	Average price range (USD excluding sales, shipping, and tax):
+	<ul class="inline-list" data-flow="run-in">
+		<li>t-shirts: $24–35</li>
+		<li>stickers: $4+</li>
+		<li>posters: $14–48</li>
+	</ul>
+</div>
 
 <hr class="hero-like">
 {{ set availableTags = activeDesigns |> pluck('tags') |> flatten |> unique }}
@@ -95,7 +106,6 @@
 </filtered-tiles>
 
 <p class="textAlign-center fontStyle-italic">Note: this is not an exhaustive list, some more designs are available in each shop below.</p>
-
 
 <div class="textAlign-center" id="shops" tabindex="-1">
 	<h2 class="visually-hidden">Shops</h2>
