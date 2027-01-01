@@ -301,7 +301,7 @@ export default async function (eleventyConfig) {
 			// const contentAfter =  content.slice(blockIndex + blockLength);
 			// const contentWithReplaced = `${contentBefore}\n{{ expander "${b[1].replaceAll('"', '\"')}" }}${b[2]}{{ /expander }}\n${contentAfter}`;
 			// content = contentWithReplaced
-			content = content.replace(b[0], `{{ expander "${b[1].replaceAll('"', '\"')}" }}\n${b[2]}\n{{ /expander }}`);
+			content = content.replace(b[0], `{{ expander "${b[1].replaceAll('"', '\"')}" }}\n${b[2].trim()}\n{{ /expander }}`);
 		});
 
 		return content;
