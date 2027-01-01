@@ -359,6 +359,7 @@ html[data-theme="director"] {
 --stroke-linecap: square;
 --main-background: linear-gradient(90deg, transparent, var(--color-heading), transparent) no-repeat 50% 0 / 100% 1px, radial-gradient(100% 100% at 50% -25%, #7E1B17, transparent) no-repeat 50% 0% / 100% min(100%, max(800px, min(50%, 50vh)));
 --footer-special-char: '◈';
+--font-heading-features: 'case' on;
 --font-heading-size-adjust: 0.552;
 --link-underline-color-active: #5f002b;
 --cta-text-color: var(--color-text);
